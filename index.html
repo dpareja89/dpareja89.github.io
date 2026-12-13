@@ -317,7 +317,7 @@ html.scrub .hbar{display:block}
 .mx .cd2 p{margin:0;color:var(--mu)}
 .mx .row{display:flex;flex-wrap:wrap;gap:24px 32px}
 .mx .row div{font:500 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
-.mx .row b{display:block;font-family:var(--fd);font-weight:var(--wd);font-size:calc(30px*var(--sc));color:var(--tx);letter-spacing:var(--tr);text-transform:none}
+.mx .row b{display:block;line-height:1.1;margin-bottom:6px;font-family:var(--fd);font-weight:var(--wd);font-size:calc(30px*var(--sc));color:var(--tx);letter-spacing:var(--tr);text-transform:none}
 .mx .prt{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}
 .mx .prt img{width:120px;border-radius:8px}
 .sw2{display:flex;gap:16px;flex-wrap:wrap}
@@ -648,7 +648,7 @@ function caps(p){BD.forEach((b,i)=>{const f=Math.min(.02,(b.b-b.a)/3);
  let o=(i==0?1:sst(p,b.a,b.a+f))*(i==BD.length-1?1:1-sst(p,b.b-f,b.b));
  let k=Math.min(1,Math.max(0,(p-b.a)/Math.min(.03,(b.b-b.a)*.35)));if(i==0)k=Math.max(k,loadK);
  o=Math.round(o*100)/100;if(o!==b.op){b.op=o;b.el.style.opacity=o}
- if(Math.abs(k-b.k)>.008||(k==1&&b.k!=1)){b.k=k;let n=0;b.ws.forEach(sp=>sp.querySelectorAll('.w').forEach(w=>{const th=n++*.07,kc=Math.min(1,Math.max(0,(k-th)*2.4));w.style.setProperty('--o',kc);w.style.setProperty('--y',((1-kc)*36)+'px')}))}});
+ if(Math.abs(k-b.k)>.008||(k==1&&b.k!=1)){b.k=k;let n=0;const N=b.ws.reduce((a,sp)=>a+sp.querySelectorAll('.w').length,0);b.ws.forEach(sp=>sp.querySelectorAll('.w').forEach(w=>{const th=N>1?n++/(N-1)*.55:0,kc=Math.min(1,Math.max(0,(k-th)/.45));w.style.setProperty('--o',kc);w.style.setProperty('--y',((1-kc)*36)+'px')}))}});
  const c=p<.04?1:0;if(cue._o!==c){cue._o=c;cue.style.opacity=c}}
 function htk(now){const dt=Math.min(100,now-(last||now));last=now;
  shown+=(target-shown)*(1-Math.pow(1-.16,dt/16.667));
