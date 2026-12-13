@@ -8,8 +8,7 @@
 <meta name="description" content="Daniel Pareja, diseñador industrial en Valencia. Barcos, producto, mobiliario y fabricación digital.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23121518%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial Black,sans-serif%22 font-size=%2226%22 fill=%22%23EDEFF0%22 text-anchor=%22middle%22%3EDP%3C/text%3E%3Ccircle cx=%2250%22 cy=%2240%22 r=%224%22 fill=%22%23C8894E%22/%3E%3C/svg%3E">
 <meta name="claude:search" content="Web personal oscura y animada de un diseñador industrial, con portada a pantalla completa de fotos que se suceden, nombre enorme, cinta de palabras, collage de proyectos y fichas de proyectos náuticos, de producto y de mobiliario. Incluye un modo edición para cambiar paleta, tipografía y textos. Estilo de portafolio de agencia creativa.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;900&family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600&family=Jost:wght@400;800;900&family=DM+Sans:wght@400;500&family=Big+Shoulders+Display:wght@800;900&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="fonts.css" rel="stylesheet">
 <style>
 [data-pal=fiordo]{--bg:#121518;--sf:#1A1F23;--tx:#EDEFF0;--mu:#9AA4AA;--ac:#C8894E;--ln:#2A3237;--on:#121518}
 [data-pal=grafito]{--bg:#161514;--sf:#201E1C;--tx:#F3EFE9;--mu:#A8A196;--ac:#D9A35F;--ln:#34302C;--on:#141312}
@@ -525,9 +524,10 @@ footer>*{grid-column:1/-1}
 </style>
 <footer class="g" id="contacto">
   <p class="ey"><b>(09)</b> Contacto</p>
-  <a class="dsp ct" href="#contacto">Hablemos</a>
-  <p data-edit="ct" style="margin:0;font-size:18px;max-width:40ch">Escríbeme por Instagram <strong>@dre.designstudio</strong> para colaboraciones, prácticas o encargos de prototipado.</p>
+  <a class="dsp ct" href="https://www.instagram.com/dre.designstudio/" target="_blank" rel="noopener">Hablemos</a>
+  <p data-edit="ct" style="margin:0;font-size:18px;max-width:40ch">Estudiante de Ingeniería en Diseño Industrial. Escríbeme por Instagram <a href="https://www.instagram.com/dre.designstudio/" target="_blank" rel="noopener"><strong>@dre.designstudio</strong></a> para colaboraciones o prácticas.</p>
   <div class="fb"><span class="ey">© 2026 Daniel Pareja · DRE. Design Studio</span><span class="ey">Valencia, España</span><a class="ey" href="#top">Volver arriba ↑</a></div>
+  <p class="ey pv" style="margin:0;max-width:72ch;text-transform:none;letter-spacing:.02em;line-height:1.6;opacity:.7">Privacidad: esta web es un portafolio personal sin fines comerciales. No usa cookies, analíticas ni formularios y no recoge datos personales. Las fuentes y el visor 3D se sirven desde la propia web. Si usas el modo edición, tus ajustes se guardan solo en tu navegador. La web está alojada en GitHub Pages, que puede registrar datos técnicos de las visitas (como la IP) por seguridad.</p>
 </footer>
 
 <style>
@@ -670,7 +670,7 @@ MQ.forEach(m=>m.addEventListener('change',mode));
 new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;if(heroVis)onSc()}).observe(sc);
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));
 mode();
-let mvReady=null;const mvLoad=()=>mvReady||(mvReady=import('https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'));
+let mvReady=null;const mvLoad=()=>mvReady||(mvReady=import('./js/model-viewer.min.js'));
 document.addEventListener('click',e=>{const b=e.target.closest('.v3d');if(!b)return;e.stopPropagation();e.preventDefault();const f=b.closest('[data-model]');if(f.querySelector('model-viewer'))return;
  const ld=document.createElement('div');ld.className='mvl';ld.textContent='Cargando modelo 3D…';f.appendChild(ld);b.style.display='none';
  mvLoad().then(()=>{const mv=document.createElement('model-viewer');mv.className='mv';const M3D={dron:'/_blob/a86ee0a765ae0ff6dba1cfcdeb4b4516',gafas:'/_blob/53dda6cdf28d67e40635763b0ed2ed6a',sofa:'/_blob/04a197473d0df84006000ffec16306ed'};mv.setAttribute('src',/claude/.test(location.hostname)?M3D[f.dataset.model]:'assets/3d/'+f.dataset.model+'.glb');mv.addEventListener('error',()=>{if(!mv.dataset.fb){mv.dataset.fb=1;mv.setAttribute('src','assets/3d/'+f.dataset.model+'.glb')}});mv.setAttribute('alt','Modelo 3D');
