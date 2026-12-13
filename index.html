@@ -2,6 +2,9 @@
 <html lang="es" data-pal="fiordo" data-type="c">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' blob: data:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>(()=>{try{if(/github\.io$/.test(location.hostname)&&window.top!==window.self)top.location=self.location}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daniel Pareja · DRE. Design Studio</title>
 <meta name="theme-color" content="#121518">
@@ -527,7 +530,7 @@ footer>*{grid-column:1/-1}
   <a class="dsp ct" href="https://www.instagram.com/dre.designstudio/" target="_blank" rel="noopener">Hablemos</a>
   <p data-edit="ct" style="margin:0;font-size:18px;max-width:40ch">Estudiante de Ingeniería en Diseño Industrial. Escríbeme por Instagram <a href="https://www.instagram.com/dre.designstudio/" target="_blank" rel="noopener"><strong>@dre.designstudio</strong></a> para colaboraciones o prácticas.</p>
   <div class="fb"><span class="ey">© 2026 Daniel Pareja · DRE. Design Studio</span><span class="ey">Valencia, España</span><a class="ey" href="#top">Volver arriba ↑</a></div>
-  <p class="ey pv" style="margin:0;max-width:72ch;text-transform:none;letter-spacing:.02em;line-height:1.6;opacity:.7">Privacidad: esta web es un portafolio personal sin fines comerciales. No usa cookies, analíticas ni formularios y no recoge datos personales. Las fuentes y el visor 3D se sirven desde la propia web. Si usas el modo edición, tus ajustes se guardan solo en tu navegador. La web está alojada en GitHub Pages, que puede registrar datos técnicos de las visitas (como la IP) por seguridad.</p>
+  <p class="ey pv" style="margin:0;max-width:72ch;text-transform:none;letter-spacing:.02em;line-height:1.6;opacity:.7">Privacidad: esta web es un portafolio personal sin fines comerciales. No usa cookies, analíticas ni formularios y no recoge datos personales. Las fuentes y el visor 3D se sirven desde la propia web. Si usas el modo edición, tus ajustes se guardan solo en tu navegador. La web está alojada en GitHub Pages, que puede registrar datos técnicos de las visitas (como la IP) por seguridad. Si usas la realidad aumentada en Android, el modelo se abre con la aplicación de Google.</p>
 </footer>
 
 <style>
@@ -621,11 +624,13 @@ const lb=$('#lb');document.addEventListener('click',e=>{if(e.target.closest('mod
 lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key=='Escape')lb.classList.remove('on')});
 const cur=$('#cur');addEventListener('pointermove',e=>{cur.style.opacity=1;cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';cur.classList.toggle('big',!!e.target.closest('a,button,.pj img,.st img'))});
 const S={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-function setP(k){H.dataset.pal=k;$$('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==k));S.set('dp3-pal',k)}
-function setT(k){H.dataset.type=k;$$('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==k));S.set('dp2-type',k)}
-$$('[data-p]').forEach(b=>b.onclick=()=>setP(b.dataset.p));$$('[data-t]').forEach(b=>b.onclick=()=>setT(b.dataset.t));
-setP(S.get('dp3-pal')||'fiordo');setT(S.get('dp2-type')||'c');
-let saved={};try{saved=JSON.parse(S.get('dp2-txt')||'{}')}catch(e){}
+const PALS=['fiordo','grafito','acero','senal'],TYPES=['a','b','c'];
+function setP(k){if(!PALS.includes(k))k='fiordo';H.dataset.pal=k;$$('#ed [data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==k));S.set('dp3-pal',k)}
+function setT(k){if(!TYPES.includes(k))k='c';H.dataset.type=k;$$('#ed [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==k));S.set('dp2-type',k)}
+$$('#ed [data-p]').forEach(b=>b.onclick=()=>setP(b.dataset.p));$$('#ed [data-t]').forEach(b=>b.onclick=()=>setT(b.dataset.t));
+setP(S.get('dp3-pal'));setT(S.get('dp2-type'));
+const EK=new Set($$('[data-edit]').map(el=>el.dataset.edit));let saved={};
+try{const o=JSON.parse(S.get('dp2-txt')||'{}');if(o&&typeof o=='object'&&!Array.isArray(o))for(const k of Object.keys(o))if(EK.has(k)&&typeof o[k]=='string'&&o[k].length<=400)saved[k]=o[k]}catch(e){try{localStorage.removeItem('dp2-txt')}catch(_){}}
 $$('[data-edit]').forEach(el=>{if(saved[el.dataset.edit]&&el.id!='big')el.textContent=saved[el.dataset.edit];
  el.addEventListener('input',()=>{saved[el.dataset.edit]=el.textContent;S.set('dp2-txt',JSON.stringify(saved))})});
 $('#edb').onclick=()=>{const o=$('#ed').classList.toggle('on');$('#edb').setAttribute('aria-expanded',o)};
