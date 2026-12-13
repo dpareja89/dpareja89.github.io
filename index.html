@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="es" data-pal="fiordo" data-type="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daniel Pareja · DRE. Design Studio</title>
+<meta name="theme-color" content="#121518">
+<meta name="description" content="Daniel Pareja, diseñador industrial en Valencia. Barcos, producto, mobiliario y fabricación digital.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23121518%22/%3E%3Ctext x=%2232%22 y=%2242%22 font-family=%22Arial Black,sans-serif%22 font-size=%2226%22 fill=%22%23EDEFF0%22 text-anchor=%22middle%22%3EDP%3C/text%3E%3Ccircle cx=%2250%22 cy=%2240%22 r=%224%22 fill=%22%23C8894E%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="Web personal oscura y animada de un diseñador industrial, con portada a pantalla completa de fotos que se suceden, nombre enorme, cinta de palabras, collage de proyectos y fichas de proyectos náuticos, de producto y de mobiliario. Incluye un modo edición para cambiar paleta, tipografía y textos. Estilo de portafolio de agencia creativa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@600;900&family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600&family=Jost:wght@400;800;900&family=DM+Sans:wght@400;500&family=Big+Shoulders+Display:wght@800;900&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+[data-pal=fiordo]{--bg:#121518;--sf:#1A1F23;--tx:#EDEFF0;--mu:#9AA4AA;--ac:#C8894E;--ln:#2A3237;--on:#121518}
+[data-pal=grafito]{--bg:#161514;--sf:#201E1C;--tx:#F3EFE9;--mu:#A8A196;--ac:#D9A35F;--ln:#34302C;--on:#141312}
+[data-pal=acero]{--bg:#0F1316;--sf:#171D21;--tx:#E8EDF0;--mu:#93A0A8;--ac:#6FC3D6;--ln:#26313A;--on:#0D1114}
+[data-pal=senal]{--bg:#111111;--sf:#1A1A1A;--tx:#F5F5F0;--mu:#9C9C95;--ac:#D4FF3A;--ln:#2A2A2A;--on:#0A0A0A}
+[data-type=a]{--fd:'Jost',sans-serif;--wd:900;--fb:'DM Sans',sans-serif;--tr:-.02em;--sc:1}
+[data-type=b]{--fd:'Big Shoulders Display',sans-serif;--wd:900;--fb:'IBM Plex Sans',sans-serif;--tr:0;--sc:1.12}
+[data-type=c]{--fd:'Unbounded',sans-serif;--wd:700;--fb:'Manrope',sans-serif;--tr:-.03em;--sc:.82}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark;scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--ac);color:var(--on);padding:10px 16px;border-radius:8px}.skip:focus{left:8px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 var(--fb);overflow-x:clip;transition:background .6s,color .6s}
+img{display:block;max-width:100%}
+a{color:inherit}
+.g{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));column-gap:var(--gt);padding-inline:var(--m);max-width:1440px;margin-inline:auto;--c:4;--gt:16px;--m:20px}
+@media(min-width:601px){.g{--c:8;--gt:24px;--m:40px}}
+@media(min-width:1200px){.g{--c:12;--gt:24px;--m:64px}}
+.ey{font:500 12px/16px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--mu);margin:0}
+.ey b{color:var(--ac);font-weight:500}
+.dsp{font-family:var(--fd);font-weight:var(--wd);letter-spacing:var(--tr);text-transform:uppercase;line-height:.9;margin:0}
+.rv{opacity:0;transform:translateY(48px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<style>
+#pre{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:transform 1s cubic-bezier(.8,0,.2,1)}
+#pre.go{transform:translateY(-100%)}
+#pre div{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:var(--mu);text-align:center}
+#pre span{display:block;font-family:var(--fd);font-weight:var(--wd);font-size:clamp(56px,14vw,140px);color:var(--tx);letter-spacing:var(--tr);line-height:1}
+</style>
+<div id="pre" aria-hidden="true"><div><span id="pct">0</span>DANIEL PAREJA · DRE.</div></div>
+
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .4s,backdrop-filter .4s}
+header.s{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header .g{height:72px;align-items:center}
+.logo{grid-column:1/3;font:var(--wd) 22px/1 var(--fd);letter-spacing:var(--tr);text-decoration:none}
+.logo i{color:var(--ac);font-style:normal}
+nav{grid-column:3/5;justify-self:end;display:flex;gap:28px;align-items:center}
+nav a{text-decoration:none;font:500 12px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.14em;position:relative}
+nav a::after{content:'';position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:var(--ac);transition:right .4s}
+nav a:hover::after{right:0}
+nav .hide{display:none}
+@media(min-width:601px){nav{grid-column:4/9}}
+@media(min-width:1200px){nav{grid-column:6/13}nav .hide{display:inline}}
+</style>
+<header id="hd"><div class="g"><a class="logo" href="#top">DRE<i>.</i></a><nav><a class="hide" href="#proyectos">Proyectos</a><a class="hide" href="#proceso">Proceso</a><a class="hide" href="#youtube">YouTube</a><a href="#contacto">Contacto</a></nav></div></header>
+
+
+<style>
+#scrub{display:none;position:relative;height:440vh;background:#0c0e10}
+html.scrub #scrub{display:block}html.scrub .hero{display:none}
+#scrub .stg{position:sticky;top:0;height:100vh;overflow:hidden}
+#scrub .po,#scrub video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scrub .po{background:#0c0e10 center/cover no-repeat}
+#scrub video{opacity:0;transition:opacity .9s ease;transform:translateZ(0)}
+#scrub.vr video{opacity:1}
+#scrub .scr{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(8,10,12,0) 35%,rgba(8,10,12,.62) 100%),linear-gradient(180deg,rgba(8,10,12,.45),rgba(8,10,12,0) 22%,rgba(8,10,12,0) 60%,rgba(8,10,12,.7))}
+.bd{position:absolute;inset:0;opacity:0;color:#F5F2EC;--tsh:0 1px 2px rgba(5,5,10,.95),0 3px 12px rgba(5,5,10,.78),0 10px 44px rgba(5,5,10,.8);text-shadow:var(--tsh);pointer-events:none}
+.bd .g{height:100%;row-gap:16px}
+.bd .ey{color:rgba(245,242,236,.85)}
+.bd .ey b{color:var(--ac)}
+.bd .w{display:inline-block;opacity:var(--o,1);transform:translateY(var(--y,0))}
+.bd a{pointer-events:auto;text-shadow:none}
+.b1 .g{align-content:end;padding-bottom:48px}
+.b1 .nm,.b1 .ey,.b1 .hsub{grid-column:1/-1}
+.b2 .g,.b3 .g{align-content:center}
+.bh{font-size:calc(clamp(48px,7.4vw,116px)*var(--sc));grid-column:1/8}
+.b3 .bh{grid-column:6/13;text-align:right}
+.b2 .ey{grid-column:1/8}.b3 .ey,.b3 p{grid-column:6/13;text-align:right}
+.b3 p{margin:0;font-size:19px;line-height:30px}
+.b4 .g{align-content:end;padding-bottom:104px;align-items:end}
+.b4 .ey{grid-column:1/9}.b4 .circ{grid-column:12/13;justify-self:end}
+.ring{position:absolute;right:24px;bottom:24px;width:40px;height:40px;color:var(--ac);transition:opacity .6s}
+#scrub.vr .ring{opacity:0}
+.cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.2em;color:rgba(245,242,236,.7);animation:cue 2.4s ease-in-out infinite;transition:opacity .5s}
+@keyframes cue{50%{transform:translate(-50%,6px)}}
+@media(max-height:560px){.cue,.ring{display:none}}
+</style>
+<section id="scrub" aria-label="Portada">
+ <div class="stg">
+  <div class="po" id="po"></div>
+  <video id="hv" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="scr"></div>
+  <div class="bd b1" data-a="0" data-b="0.22"><div class="g">
+    <p class="ey"><b>(01)</b> Ingeniería en Diseño Industrial · Valencia</p>
+    <h1 class="dsp nm"><span><i>Daniel</i></span><span><i>Pareja</i></span></h1>
+    <div class="hsub"><p><strong>DRE. Design Studio</strong><em>Diseño · Prototipado · Fabricación digital</em></p></div>
+  </div></div>
+  <div class="bd b2" data-a="0.28" data-b="0.52"><div class="g">
+    <p class="ey"><b>Wamp'u 39</b> · Powercat RIB</p>
+    <h2 class="dsp bh sp">Diseño barcos,</h2>
+  </div></div>
+  <div class="bd b3" data-a="0.58" data-b="0.8"><div class="g">
+    <h2 class="dsp bh sp">objetos y máquinas.</h2>
+    <p class="sp">Y después los fabrico en mi taller.</p>
+  </div></div>
+  <div class="bd b4" data-a="0.86" data-b="1"><div class="g">
+    <p class="ey"><b>Puente de mando</b> · Teca, aluminio y cuero · Rhino</p>
+    <a class="circ" href="#proyectos">Ver<br>proyectos ↓</a>
+  </div></div>
+  <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3"/><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="126" transform="rotate(-90 24 24)" style="stroke-dashoffset:var(--ld,126)"/></svg>
+  <span class="cue" id="cue" aria-hidden="true">DESLIZA ↓</span>
+ </div>
+</section>
+<main id="main" tabindex="-1">
+<style>
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#000}
+.hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.hero .sl.on{opacity:1}
+.hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 7s linear}
+.hero .sl.on img{transform:scale(1)}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.85) 100%);pointer-events:none}
+.hero .g{position:relative;z-index:2;height:100%;align-content:end;padding-bottom:40px;row-gap:16px;color:#F5F2EC}
+.hero .ey{grid-column:1/-1;color:rgba(245,242,236,.8)}
+.hero .ey b{color:var(--ac)}
+.nm{grid-column:1/-1;font-size:calc(clamp(60px,17.5vw,250px)*var(--sc))}
+.nm span{display:block;overflow:hidden}
+.nm span i{display:block;font-style:normal;transform:translateY(105%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.ready .nm span i{transform:none}
+.nm span:nth-child(2) i{transition-delay:.12s}
+.hsub{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;margin-top:8px}
+.hsub p{margin:0;font-size:17px;line-height:26px}
+.hsub strong{display:block;font:var(--wd) 20px/28px var(--fd);letter-spacing:var(--tr)}
+.hsub em{font-style:normal;color:rgba(245,242,236,.75)}
+.circ{width:112px;height:112px;border-radius:50%;border:1px solid rgba(245,242,236,.5);display:grid;place-items:center;text-decoration:none;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;text-align:center;transition:background .4s,color .4s,border-color .4s;flex:none}
+.circ:hover{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.hcount{position:absolute;right:20px;top:96px;z-index:2;text-align:right;color:#F5F2EC}
+.hcount .ey{color:rgba(245,242,236,.75)}
+@media(min-width:601px){.hcount{right:40px}}
+@media(min-width:1200px){.hcount{right:64px}}
+.soc{display:none}
+@media(min-width:1200px){.soc{display:flex;position:absolute;left:24px;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;gap:24px;z-index:3}.soc a{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,242,236,.75);text-decoration:none}.soc a:hover{color:var(--ac)}
+ .hsub p{max-width:36ch}}
+</style>
+<section class="hero" id="top">
+  <div class="sl on" data-t="Wamp'u 39 · Náutica"><img src="img/wampu-hero.jpg" alt="Powercat Wamp'u 39 navegando en un fiordo"></div>
+  <div class="sl" data-t="Inka 75 · Náutica"><img src="img/inka-cala.jpg" alt="Yate Inka 75 fondeado en una cala"></div>
+  <div class="sl" data-t="Órbita · Mobiliario"><img src="img/orbita.jpg" alt="Mesa Órbita en una terraza junto a la piscina"></div>
+  <div class="soc"><a href="#youtube">YouTube</a><a href="#contacto">Instagram</a></div>
+  <div class="hcount"><p class="ey" id="hc">01 / 03</p><p class="ey" id="ht">Wamp'u 39 · Náutica</p></div>
+  <div class="g">
+    <p class="ey" data-edit="h-ey"><b>(01)</b> Ingeniería en Diseño Industrial · Valencia</p>
+    <h1 class="dsp nm"><span><i>Daniel</i></span><span><i>Pareja</i></span></h1>
+    <div class="hsub"><p data-edit="h-sub"><strong>DRE. Design Studio</strong><em>Diseño · Prototipado · Fabricación digital</em></p><a class="circ" href="#proyectos">Ver<br>proyectos ↓</a></div>
+  </div>
+</section>
+
+<style>
+.tk{border-bottom:1px solid var(--ln);overflow:hidden;padding-block:22px;white-space:nowrap;background:var(--bg)}
+.tk div{display:inline-flex;gap:44px;animation:mq 34s linear infinite;padding-right:44px}
+.tk span{font-family:var(--fd);font-weight:var(--wd);letter-spacing:var(--tr);font-size:calc(clamp(30px,5.4vw,64px)*var(--sc));line-height:1;text-transform:uppercase}
+.tk span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--tx)}
+.tk span::after{content:'✳';color:var(--ac);margin-left:44px;font-size:.55em;vertical-align:middle;-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="tk" aria-hidden="true"><div id="tk"></div></div>
+
+<style>
+.intro{padding-block:120px 40px}
+.intro .ey{grid-column:1/-1;margin-bottom:32px}
+.big{grid-column:1/-1;font-family:var(--fd);font-weight:500;font-size:calc(clamp(26px,4.2vw,58px)*var(--sc));line-height:1.12;letter-spacing:var(--tr);margin:0}
+.big .w{opacity:.18;transition:opacity .3s}
+.big .w.on{opacity:1}
+@media(min-width:1200px){.big{grid-column:1/11}.intro{padding-block:200px 80px}}
+</style>
+<section class="g intro">
+  <p class="ey"><b>(02)</b> Quién soy</p>
+  <p class="big" id="big" data-edit="intro">De un boceto en papel a la pieza real: modelo en Rhino, prototipo, planos y fabricación con láser y CNC en mi taller. Estudio Ingeniería en Diseño Industrial en Valencia y cuento el proceso en vídeo.</p>
+</section>
+
+<style>
+.col{position:relative;height:clamp(420px,80vw,760px);margin-top:40px}
+.col figure{position:absolute;margin:0;width:clamp(150px,34vw,440px);border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);left:50%;top:50%;transition:transform .2s linear;will-change:transform}
+.col img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.col figure.h img{aspect-ratio:4/3}
+.colh{grid-column:1/-1;text-align:center;position:relative;z-index:3;pointer-events:none;margin:0;font-size:calc(clamp(44px,9vw,128px)*var(--sc));mix-blend-mode:difference;color:#fff;align-self:center}
+.colw{overflow:clip;display:grid;grid-template-columns:1fr;place-items:center}
+.colw>*{grid-area:1/1}
+</style>
+<section class="g">
+  <div style="grid-column:1/-1" class="colw" id="colw">
+    <div class="col" id="col" style="width:100%"></div>
+    <h2 class="dsp colh">Portafolio</h2>
+  </div>
+</section>
+
+<style>
+.ph{padding-top:120px;row-gap:24px;align-items:end}
+.ph .ey{grid-column:1/-1}
+.ph h2{grid-column:1/-1;font-size:calc(clamp(44px,8vw,112px)*var(--sc))}
+.flt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.flt button{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);background:none;color:var(--tx);font:500 12px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.flt button:hover{border-color:var(--tx)}
+.flt button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on)}
+@media(min-width:1200px){.ph h2{grid-column:1/8}.flt{grid-column:8/13;justify-content:flex-end}}
+.pj{padding-top:96px;row-gap:24px;align-items:start}
+.pj[hidden]{display:none}
+.pj .mn{grid-column:1/-1;border-radius:8px;overflow:hidden;position:relative;cursor:pointer;background:var(--sf)}
+.pj .mn img{width:100%;aspect-ratio:16/10;object-fit:cover;transform:scale(1.08);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pj .mn:hover img{transform:scale(1.02)}
+.pj .mn.v img{aspect-ratio:4/5}
+.pj .tx{grid-column:1/-1;display:grid;gap:16px}
+.pj .n{font:500 12px 'IBM Plex Mono',monospace;color:var(--ac);letter-spacing:.14em}
+.pj h3{font-size:calc(clamp(38px,5.6vw,80px)*var(--sc))}
+.pj p{margin:0;color:var(--mu);max-width:46ch}
+.tg{display:flex;flex-wrap:wrap;gap:8px}
+.tg span{font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em;border:1px solid var(--ln);border-radius:999px;padding:6px 12px}
+.pj .sm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pj .sm img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;cursor:pointer;transition:opacity .3s}
+.pj .sm img:hover{opacity:.8}
+.pj .sm.one{grid-template-columns:1fr}
+@media(min-width:601px){.pj .mn{grid-column:1/-1}.pj .tx{grid-column:1/-1}}
+@media(min-width:1200px){.pj{padding-top:160px}.pj .mn{grid-column:1/9}.pj .tx{grid-column:9/13;position:sticky;top:110px}
+ .pj.r .mn{grid-column:5/13;grid-row:1}.pj.r .tx{grid-column:1/5;grid-row:1}}
+.note{grid-column:1/-1;font-size:13px;color:var(--mu);padding-top:48px;margin:0}
+</style>
+
+<style>
+.cs{padding-top:160px}
+.csh{row-gap:24px;align-items:end}
+.csh .ey{grid-column:1/-1}
+.csh h2{grid-column:1/-1;font-size:calc(clamp(52px,10vw,150px)*var(--sc))}
+.csh p.ld{grid-column:1/-1;margin:0;font-size:19px;line-height:30px;color:var(--mu);max-width:52ch}
+.kp{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:1px solid var(--ln);padding-top:24px}
+.kp div{font:500 12px/18px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.kp b{display:block;font-family:var(--fd);font-weight:var(--wd);font-size:calc(28px*var(--sc));line-height:1.1;letter-spacing:var(--tr);color:var(--tx);text-transform:none;margin-bottom:6px}
+@media(min-width:1200px){.csh h2{grid-column:1/8}.csh p.ld{grid-column:8/13}.kp{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.csf{margin:48px 0 0;position:relative;overflow:hidden;height:min(88vh,900px)}
+.csf img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.hs{position:relative;margin-top:96px}
+.hs .stk{position:relative}
+.hs .trk{display:flex;gap:24px;padding-inline:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+.hs .st2{flex:none;width:min(78vw,460px);scroll-snap-align:start;display:grid;gap:12px;align-content:start}
+.hs .st2 img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#e9e9e6;cursor:zoom-in}
+.hs .st2 .k{font:500 12px 'IBM Plex Mono',monospace;color:var(--ac);letter-spacing:.14em}
+.hs .st2 h3{margin:0;font-family:var(--fd);font-weight:var(--wd);font-size:calc(26px*var(--sc));line-height:1.15;letter-spacing:var(--tr)}
+.hs .st2 p{margin:0;color:var(--mu);max-width:40ch}
+.hs .hst{font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);padding-inline:20px;margin:0 0 24px}
+html.scrub .hs .stk{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+html.scrub .hs .trk{overflow:visible;padding-inline:64px;will-change:transform;scroll-snap-type:none}
+html.scrub .hs .hst{padding-inline:64px}
+html.scrub .hs .st2{width:min(34vw,520px)}
+.hbar{height:2px;background:var(--ln);margin:32px 64px 0;display:none}
+.hbar i{display:block;height:100%;width:100%;background:var(--ac);transform-origin:left;transform:scaleX(0)}
+html.scrub .hbar{display:block}
+</style>
+<section class="cs" id="dron">
+  <div class="g csh">
+    <p class="ey rv"><b>(03)</b> Caso de estudio · Proyecto en equipo</p>
+    <h2 class="dsp rv">Polestar Drone</h2>
+    <p class="ld rv" data-edit="dron-ld">Un dron que habla el lenguaje de diseño de Polestar: superficies puras y aristas vivas. Del boceto a bolígrafo a un prototipo que vuela, con CAD completo, PCB propia y electrónica integrada.</p>
+    <div class="kp rv"><div><b>CAD completo</b>SolidWorks, ensamblajes</div><div><b>PCB propia</b>Para Arduino Nano</div><div><b>Maqueta</b>Arcilla a escala</div><div><b>Vuela</b>Prototipo real</div></div>
+  </div>
+  <figure class="csf rv" data-model="dron"><img src="img/dron-hero.jpg" alt="Dron Polestar en estudio oscuro" id="csimg"><button class="v3d" type="button">Ver en 3D</button></figure>
+  <div class="hs" id="hs"><div class="stk">
+    <p class="hst">El proceso, paso a paso →</p>
+    <div class="trk" id="trk"></div>
+    <div class="hbar"><i id="hbar"></i></div>
+  </div></div>
+</section>
+
+<style>
+.oc{padding-top:180px}
+.och{row-gap:24px;align-items:end}
+.och>.ey{grid-column:1/-1}
+.och h2{grid-column:1/-1;font-size:calc(clamp(64px,13vw,200px)*var(--sc));letter-spacing:calc(var(--tr) - .01em)}
+.och h2{font-family:'Doto',var(--fd);font-weight:900;letter-spacing:.02em}
+.och h2 i{font-style:normal;color:#DF773A}
+.och .tl{grid-column:1/-1;margin:0}
+.och .tl strong{display:block;font-family:var(--fd);font-weight:var(--wd);font-size:calc(clamp(24px,2.6vw,36px)*var(--sc));line-height:1.15;letter-spacing:var(--tr);margin-bottom:12px}
+.och .tl span{color:var(--mu);font-size:18px;line-height:28px;display:block;max-width:48ch}
+@media(min-width:1200px){.och h2{grid-column:1/8}.och .tl{grid-column:8/13}}
+.ocv{margin-top:56px;row-gap:24px}
+.ocv figure{margin:0;border-radius:10px;overflow:hidden;background:var(--sf)}
+.ocv img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.ocv .a{grid-column:1/-1}.ocv .b{grid-column:1/-1}
+@media(min-width:601px){.ocv .a{grid-column:1/-1}.ocv .b{grid-column:1/5}}
+@media(min-width:1200px){.ocv .a{grid-column:1/9}.ocv .b{grid-column:9/13}}
+.ocn{margin-top:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;grid-column:1/-1;border-top:1px solid var(--ln);padding-top:24px}
+.ocn div{font:500 12px/18px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.ocn b{display:block;font-family:var(--fd);font-weight:var(--wd);font-size:calc(clamp(40px,5vw,72px)*var(--sc));line-height:1;letter-spacing:var(--tr);color:var(--tx);text-transform:none;margin-bottom:8px}
+.ocn b small{font-size:.4em;margin-left:4px}
+@media(min-width:1200px){.ocn{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mt{margin-top:140px;row-gap:24px;align-items:start}
+.mt>.ey,.mt>h3{grid-column:1/-1}
+.mt>h3{font-family:var(--fd);font-weight:var(--wd);font-size:calc(clamp(40px,6vw,88px)*var(--sc));line-height:.95;letter-spacing:var(--tr);margin:0 0 24px;text-transform:uppercase}
+.mt .dsp2{grid-column:1/-1;border-radius:10px;background:#0f1214;display:grid;place-items:center;overflow:hidden}
+.mt .dsp2 img{width:100%;height:100%;object-fit:cover;max-height:none}
+.mt ol{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.mt li{display:grid;grid-template-columns:96px 1fr;gap:16px 20px;align-items:center;padding:20px 0;border-top:1px solid var(--ln);opacity:.35;transition:opacity .6s}
+.mt li.on{opacity:1}
+.mt li img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(255,255,255,.25))}
+.mt li .k{font:500 12px 'IBM Plex Mono',monospace;color:var(--ac);letter-spacing:.14em}
+.mt li h4{margin:4px 0 6px;font-family:var(--fd);font-weight:var(--wd);font-size:calc(26px*var(--sc));line-height:1.1;letter-spacing:var(--tr)}
+.mt li p{margin:0;color:var(--mu)}
+@media(min-width:1200px){.mt .dsp2{grid-column:1/6;position:sticky;top:96px;height:calc(100vh - 140px)}.mt ol{grid-column:7/13}.mt li{grid-template-columns:140px 1fr}.mt li img{width:140px;height:140px}.mt>h3{grid-column:1/-1}}
+.mx{margin-top:120px;row-gap:24px}
+.mx .cd2{grid-column:1/-1;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px;justify-content:flex-start}
+.mx .cd2 h4{margin:0;font-family:var(--fd);font-weight:var(--wd);font-size:calc(28px*var(--sc));letter-spacing:var(--tr)}
+.mx .cd2 p{margin:0;color:var(--mu)}
+.mx .row{display:flex;flex-wrap:wrap;gap:24px 32px}
+.mx .row div{font:500 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.mx .row b{display:block;font-family:var(--fd);font-weight:var(--wd);font-size:calc(30px*var(--sc));color:var(--tx);letter-spacing:var(--tr);text-transform:none}
+.mx .prt{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center}
+.mx .prt img{width:120px;border-radius:8px}
+.sw2{display:flex;gap:16px;flex-wrap:wrap}
+.sw2 span{display:flex;align-items:center;gap:10px;font-size:14px}
+.sw2 i{width:28px;height:28px;border-radius:50%;border:1px solid var(--ln)}
+.cc{display:flex;gap:6px}.cc span{font:500 11px 'IBM Plex Mono',monospace;border:1px solid var(--mu);border-radius:999px;padding:4px 10px}
+@media(min-width:601px){.mx .cd2{grid-column:span 4}}
+@media(min-width:1200px){.mx .cd2{grid-column:span 6}}
+.ui{margin-top:120px;row-gap:24px}
+.ui>.ey{grid-column:1/-1}
+.ui>figure{margin:0;grid-column:1/-1;border-radius:10px;overflow:hidden;background:#101314}
+.ui img{width:100%;cursor:zoom-in}
+.uil{grid-column:1/-1;margin:0;color:var(--mu);max-width:60ch;font-size:18px;line-height:28px}
+.scg{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;margin-top:16px}
+.sc{margin:0;display:grid;gap:12px;justify-items:center}
+.sc img{width:100%;max-width:240px;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px var(--ln),0 20px 50px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.sc:hover img{transform:scale(1.06);box-shadow:0 0 0 1px #DF773A,0 24px 60px rgba(223,119,58,.18)}
+.sc figcaption{font:600 13px 'Doto','IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+@media(min-width:601px){.scg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1200px){.scg{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(min-width:1200px){.ui .p1{grid-column:1/9}.ui .p2{grid-column:9/13}}
+</style>
+<section class="oc" id="oclock">
+  <div class="g och">
+    <p class="ey rv"><b>(04)</b> Producto · Electrónica · Proyecto personal</p>
+    <h2 class="dsp rv">O<i>'</i>Clock</h2>
+    <p class="tl rv"><strong data-edit="oc-t">Pregúntale la hora. O lo que quieras.</strong><span data-edit="oc-d">Un reloj de escritorio con dos ojos que escucha la palabra «Jarvis». Le hablas y te responde por voz en unos 3 segundos; le pides una tarea para tu ordenador y te avisa cuando está lista. Y dentro vive un búho.</span></p>
+    <div class="ocn rv"><div><b>3<small>s</small></b>respuesta por voz</div><div><b>60<small>h</small></b>funcionando sin parar</div><div><b>17,9<small>g</small></b>pesa la carcasa impresa</div><div><b>66<small>mm</small></b>de ancho · 61,5 de alto</div></div>
+  </div>
+  <div class="g ocv">
+    <figure class="a rv"><img src="img/oclock-noche.jpg" alt="O'CLOCK sobre un escritorio de madera de noche, con el búho naranja en la pantalla"></figure>
+    <figure class="b rv"><img src="img/oclock-estudio.jpg" alt="O'CLOCK en estudio oscuro"></figure>
+  </div>
+  <div class="g mt">
+    <p class="ey rv"><b>Manual de montaje</b> · 9 piezas · 5 pasos</p>
+    <h3 class="rv">Cómo se monta</h3>
+    <figure class="dsp2 rv"><img src="img/oclock-explosionado.jpg" alt="Despiece de O'CLOCK: pantalla, carcasa, altavoz, USB-C, electrónica, batería, tapa y alfombrilla"></figure>
+    <ol id="mtl">
+      <li><img src="img/oclock-m1.webp" alt="Batería LiPo"><div><span class="k">01</span><h4>Batería</h4><p>La batería LiPo de 3,7 V y 1800 mAh se aloja en su hueco de la base.</p></div></li>
+      <li><img src="img/oclock-m2.webp" alt="Electrónica"><div><span class="k">02</span><h4>Electrónica</h4><p>Amplificador I2S MAX98357A, micrófono INMP441 y altavoz de 1 W se colocan en la carcasa.</p></div></li>
+      <li><img src="img/oclock-m3.webp" alt="Conector USB-C"><div><span class="k">03</span><h4>USB-C</h4><p>El conector de carga y datos se fija en la ventana trasera de la carcasa.</p></div></li>
+      <li><img src="img/oclock-m4.webp" alt="Pantalla AMOLED"><div><span class="k">04</span><h4>Pantalla</h4><p>El módulo ESP32-S3 con AMOLED redonda de 1,43" y 466 × 466 px encaja en el frente inclinado a 45°.</p></div></li>
+      <li><img src="img/oclock-m5.webp" alt="Tapa y alfombrilla"><div><span class="k">05</span><h4>Cierre</h4><p>La tapa base cierra por encaje y un tornillo; la alfombrilla naranja lo oculta y da agarre.</p></div></li>
+    </ol>
+  </div>
+  <div class="g mx">
+    <div class="cd2 rv"><h4>Impresión 3D</h4><div class="prt"><img src="img/oclock-impresion.jpg" alt="Carcasa imprimiéndose con la pantalla sobre la cama"><p>La carcasa se imprime con la cara de la pantalla sobre la cama: casi sin voladizos, frente limpio y soporte mínimo. Creality K1, capa de 0,16 mm.</p></div>
+      <div class="row"><div><b>18,7 g</b>con soporte de árbol</div><div><b>1 h 09 min</b>de impresión</div><div><b>−14 min</b>tras girar la pieza</div><div><b>28 → 4 %</b>del peso es soporte</div></div></div>
+    <div class="cd2 rv"><h4>Diseño abierto</h4><p>Los STL de la carcasa y la lista de componentes se publican con licencia Creative Commons: cualquiera puede descargarlos, imprimirlos y modificarlos citando al autor, sin uso comercial.</p>
+      <div class="cc"><span>CC</span><span>BY</span><span>NC</span><span>SA</span></div>
+      <div class="sw2"><span><i style="background:#F2F2EF"></i>Carcasa blanco mate</span><span><i style="background:#DF773A"></i>Alfombrilla #DF773A</span><span><i style="background:#151515"></i>Pantalla negro mate</span></div></div>
+  </div>
+  <div class="g ui">
+    <p class="ey rv"><b>Interfaz</b> · 28 pantallas · negro y naranja · tipografía Doto</p>
+    <p class="uil rv" data-edit="ui-d">Pantalla AMOLED redonda de 466 × 466 px. Cada pantalla está diseñada para el negro puro del AMOLED, con el naranja de la alfombrilla y el búho en matriz de puntos como guía.</p>
+    <div class="scg rv"><figure class="sc"><img src="img/ui/01_reloj.webp" alt="Pantalla Reloj de O'CLOCK" loading="lazy"><figcaption>Reloj</figcaption></figure><figure class="sc"><img src="img/ui/12_hablar.webp" alt="Pantalla Hablar con Jarvis de O'CLOCK" loading="lazy"><figcaption>Hablar con Jarvis</figcaption></figure><figure class="sc"><img src="img/ui/09_buho.webp" alt="Pantalla Búho mascota de O'CLOCK" loading="lazy"><figcaption>Búho mascota</figcaption></figure><figure class="sc"><img src="img/ui/05_temporizador.webp" alt="Pantalla Temporizador de O'CLOCK" loading="lazy"><figcaption>Temporizador</figcaption></figure><figure class="sc"><img src="img/ui/06_cronometro.webp" alt="Pantalla Cronómetro de O'CLOCK" loading="lazy"><figcaption>Cronómetro</figcaption></figure><figure class="sc"><img src="img/ui/07c_alarma_sonando.webp" alt="Pantalla Alarma de O'CLOCK" loading="lazy"><figcaption>Alarma</figcaption></figure><figure class="sc"><img src="img/ui/08_tiempo.webp" alt="Pantalla Tiempo de O'CLOCK" loading="lazy"><figcaption>Tiempo</figcaption></figure><figure class="sc"><img src="img/ui/10_impresora_k1.webp" alt="Pantalla Impresora K1 de O'CLOCK" loading="lazy"><figcaption>Impresora K1</figcaption></figure><figure class="sc"><img src="img/ui/11_mono_x.webp" alt="Pantalla Mono X resina de O'CLOCK" loading="lazy"><figcaption>Mono X resina</figcaption></figure><figure class="sc"><img src="img/ui/13_tarea_pregunta.webp" alt="Pantalla Permiso de tarea de O'CLOCK" loading="lazy"><figcaption>Permiso de tarea</figcaption></figure><figure class="sc"><img src="img/ui/13b_tarea_avance.webp" alt="Pantalla Tarea en el i9 de O'CLOCK" loading="lazy"><figcaption>Tarea en el i9</figcaption></figure><figure class="sc"><img src="img/ui/03_ajustes.webp" alt="Pantalla Ajustes de O'CLOCK" loading="lazy"><figcaption>Ajustes</figcaption></figure><figure class="sc"><img src="img/ui/02_apps.webp" alt="Pantalla Apps de O'CLOCK" loading="lazy"><figcaption>Apps</figcaption></figure><figure class="sc"><img src="img/ui/17_esferas.webp" alt="Pantalla Esferas de O'CLOCK" loading="lazy"><figcaption>Esferas</figcaption></figure><figure class="sc"><img src="img/ui/14b_actualizar_instalando.webp" alt="Pantalla Actualizar por Wi-Fi de O'CLOCK" loading="lazy"><figcaption>Actualizar por Wi-Fi</figcaption></figure><figure class="sc"><img src="img/ui/18_cara_de_puntos.webp" alt="Pantalla Cara de puntos de O'CLOCK" loading="lazy"><figcaption>Cara de puntos</figcaption></figure></div>
+  </div>
+</section>
+
+<style>
+.orb{padding-top:180px}
+.obh{row-gap:32px;align-items:end}
+.obh>.ey{grid-column:1/-1}
+.olg{grid-column:1/-1;width:100%;max-width:760px;height:auto;color:var(--tx);display:block}
+.obh .lg{grid-column:1/-1}
+.obh .tx2{grid-column:1/-1;display:grid;gap:16px}
+.obh .tx2 strong{font-family:var(--fd);font-weight:var(--wd);font-size:calc(clamp(24px,2.6vw,36px)*var(--sc));line-height:1.15;letter-spacing:var(--tr)}
+.obh .tx2 p{margin:0;color:var(--mu);font-size:18px;line-height:28px;max-width:46ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font:500 11px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em;border:1px solid var(--ln);border-radius:999px;padding:8px 14px}
+.chips b{color:var(--ac);font-weight:500}
+@media(min-width:1200px){.obh .lg{grid-column:1/8}.obh .tx2{grid-column:8/13}}
+.ovid{margin-top:64px;position:relative}
+.ovid .fr{grid-column:1/-1;position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.ovid video{width:100%;height:100%;object-fit:cover;display:block}
+.ovid .pl2{position:absolute;left:24px;bottom:24px;display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 22px 0 8px;border-radius:999px;background:rgba(10,12,14,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.25);font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.ovid .pl2 i{width:38px;height:38px;border-radius:50%;background:var(--ac);display:grid;place-items:center}
+.ovid .pl2 i::before{content:'';border-left:12px solid var(--on);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.ogal{margin-top:24px;row-gap:24px}
+.ogal figure{margin:0;border-radius:10px;overflow:hidden;background:var(--sf)}
+.ogal img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ogal figure:hover img{transform:scale(1.04)}
+.ogal .h1,.ogal .h2{grid-column:1/-1}
+.ogal img{aspect-ratio:1183/1400}
+@media(min-width:601px){.ogal .h1{grid-column:1/5}.ogal .h2{grid-column:5/9}}
+@media(min-width:1200px){.ogal .h1{grid-column:1/7}.ogal .h2{grid-column:7/13}}
+.obk{margin-top:140px;row-gap:24px}
+.obk>.ey{grid-column:1/-1}
+.bkw{grid-column:1/-1;perspective:2600px;display:grid;place-items:center;padding-block:24px}
+.bk{position:relative;width:min(100%,72vh,880px);aspect-ratio:1/1;transition:transform .9s cubic-bezier(.3,.7,.2,1);outline:none}
+.bk:focus-visible{outline:2px solid var(--ac);outline-offset:8px;border-radius:4px}
+.lf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.7,.2,1);cursor:pointer}
+.lf.f{transform:rotateY(-180deg)}
+.fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:0 3px 3px 0;background:#f4f1ec;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.fc img{width:100%;height:100%;object-fit:cover;display:block}
+.fc.b{transform:rotateY(180deg);border-radius:3px 0 0 3px}
+.fc::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,0) 9%,rgba(0,0,0,0) 94%,rgba(0,0,0,.06))}
+.fc.b::after{background:linear-gradient(270deg,rgba(0,0,0,.22),rgba(0,0,0,0) 9%)}
+.fc.wd{border-radius:0 6px 6px 0;box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 0 0 1px rgba(0,0,0,.25)}
+.fc.b.wd{border-radius:6px 0 0 6px}
+.bkc{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.bkc button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--tx);font-size:18px;cursor:pointer}
+.bkc button:hover{border-color:var(--ac);color:var(--ac)}
+.bkc button:disabled{opacity:.3;cursor:default}
+#bkn{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);min-width:150px;text-align:center}
+.bks{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);text-decoration:none;margin-left:16px}
+.bks:hover{color:var(--ac)}
+.ogal .g1,.ogal .g2,.ogal .g3,.ogal .g4,.ogal .g5{grid-column:1/-1}
+@media(min-width:601px){.ogal .g1{grid-column:1/5}.ogal .g2{grid-column:5/9}.ogal .g3{grid-column:1/5}.ogal .g4{grid-column:5/9}.ogal .g5{grid-column:1/-1}}
+@media(min-width:1200px){.ogal .g1{grid-column:1/6;grid-row:span 2}.ogal .g2{grid-column:6/10}.ogal .g3{grid-column:10/13}.ogal .g4{grid-column:6/9}.ogal .g5{grid-column:9/13}.ogal .g2 img,.ogal .g3 img,.ogal .g4 img,.ogal .g5 img{aspect-ratio:4/5}}
+.otec{margin-top:120px;row-gap:24px}
+.otec>.ey,.otec>h3{grid-column:1/-1}
+.otec>h3{font-family:var(--fd);font-weight:var(--wd);font-size:calc(clamp(36px,5vw,72px)*var(--sc));line-height:.95;letter-spacing:var(--tr);margin:0 0 16px;text-transform:uppercase}
+.otec .pan{grid-column:1/-1;background:#E4DED6;border-radius:12px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:center;color:#2a2622}
+.otec .pan img{width:100%;cursor:zoom-in;mix-blend-mode:multiply}
+.otec .pan .w{grid-column:1/-1}
+.otec .spec{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:1px solid var(--ln);padding-top:24px}
+.otec .spec div{font:500 12px/18px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.otec .spec b{display:block;font-family:var(--fd);font-weight:var(--wd);font-size:calc(clamp(28px,3.4vw,48px)*var(--sc));line-height:1;letter-spacing:var(--tr);color:var(--tx);text-transform:none;margin-bottom:8px}
+@media(min-width:1200px){.otec .pan{grid-column:1/9;grid-template-columns:1.4fr 1fr 1fr}.otec .pan .w{grid-column:auto}.otec .spec{grid-column:9/13;grid-template-columns:1fr;align-content:start;border-top:0;padding-top:0}}
+.obro{margin-top:120px;row-gap:24px;align-items:center}
+.obro figure{grid-column:1/-1;margin:0;border-radius:12px;overflow:hidden}
+.obro img{width:100%;cursor:zoom-in}
+.obro .bt{grid-column:1/-1;display:grid;gap:12px}
+.obro .bt h4{margin:0;font-family:var(--fd);font-weight:var(--wd);font-size:calc(clamp(28px,3vw,44px)*var(--sc));line-height:1.05;letter-spacing:var(--tr)}
+.obro .bt p{margin:0;color:var(--mu);max-width:44ch}
+@media(min-width:1200px){.obro figure{grid-column:1/9}.obro .bt{grid-column:9/13}}
+#vd{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.94);display:none;place-items:center;padding:20px}
+#vd.on{display:grid}
+#vd video{width:min(100%,1280px);max-height:86vh;border-radius:8px;background:#000}
+#vd button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid #555;background:#111;color:#fff;font-size:20px;cursor:pointer}
+</style>
+<section class="orb" id="orbita">
+  <div class="g obh">
+    <p class="ey rv"><b>(05)</b> Mobiliario · Proyecto en equipo con David López · 4º curso</p>
+    <div class="lg rv"><svg class="olg" xmlns="http://www.w3.org/2000/svg" viewBox="89.34 110.41 82 29.18" role="img" aria-label="ORBITA"><g fill="currentColor" fill-rule="evenodd"><path d="M90.3400,125.0000 L90.3540,124.4928 L90.3959,123.9872 L90.4656,123.4846 L90.5628,122.9867 L90.6874,122.4948 L90.8388,122.0106 L91.0167,121.5354 L91.2206,121.0708 L91.4496,120.6181 L91.7033,120.1787 L91.9808,119.7539 L92.2813,119.3451 L92.6039,118.9535 L92.9475,118.5802 L93.3112,118.2264 L93.6938,117.8932 L94.0942,117.5816 L94.5111,117.2925 L94.9434,117.0268 L95.3896,116.7853 L95.8484,116.5687 L96.3185,116.3778 L96.7984,116.2131 L97.2866,116.0750 L97.7817,115.9641 L98.2821,115.8806 L98.7864,115.8247 L99.2930,115.7968 L99.8004,115.7968 L100.3070,115.8247 L100.8113,115.8806 L101.3117,115.9641 L101.8068,116.0750 L102.2950,116.2131 L102.7749,116.3778 L103.2450,116.5687 L103.7038,116.7853 L104.1501,117.0268 L104.5823,117.2925 L104.9992,117.5816 L105.3996,117.8932 L105.7822,118.2264 L106.1459,118.5802 L106.4895,118.9535 L106.8121,119.3451 L107.1126,119.7539 L107.3901,120.1787 L107.6438,120.6181 L107.8729,121.0708 L108.0767,121.5354 L108.2546,122.0106 L108.4060,122.4948 L108.5306,122.9867 L108.6278,123.4846 L108.6975,123.9872 L108.7394,124.4928 L108.7534,125.0000 L108.7394,125.5072 L108.6975,126.0128 L108.6278,126.5154 L108.5306,127.0133 L108.4060,127.5052 L108.2546,127.9894 L108.0767,128.4646 L107.8729,128.9292 L107.6438,129.3819 L107.3901,129.8213 L107.1126,130.2461 L106.8121,130.6549 L106.4895,131.0465 L106.1459,131.4198 L105.7822,131.7736 L105.3996,132.1068 L104.9992,132.4184 L104.5823,132.7075 L104.1501,132.9732 L103.7038,133.2147 L103.2450,133.4313 L102.7749,133.6222 L102.2950,133.7869 L101.8068,133.9250 L101.3117,134.0359 L100.8113,134.1194 L100.3070,134.1753 L99.8004,134.2032 L99.2930,134.2032 L98.7864,134.1753 L98.2821,134.1194 L97.7817,134.0359 L97.2866,133.9250 L96.7984,133.7869 L96.3185,133.6222 L95.8484,133.4313 L95.3896,133.2147 L94.9434,132.9732 L94.5111,132.7075 L94.0942,132.4184 L93.6938,132.1068 L93.3112,131.7736 L92.9475,131.4198 L92.6039,131.0465 L92.2813,130.6549 L91.9808,130.2461 L91.7033,129.8213 L91.4496,129.3819 L91.2206,128.9292 L91.0167,128.4646 L90.8388,127.9894 L90.6874,127.5052 L90.5628,127.0133 L90.4656,126.5154 L90.3959,126.0128 L90.3540,125.5072 Z M92.6710,124.5586 L92.6569,125.0000 L92.6710,125.4414 L92.7134,125.8811 L92.7839,126.3171 L92.8822,126.7476 L93.0079,127.1710 L93.1604,127.5855 L93.3392,127.9894 L93.5435,128.3810 L93.7724,128.7586 L94.0251,129.1209 L94.3005,129.4662 L94.5974,129.7931 L94.9147,130.1004 L95.2510,130.3867 L95.6049,130.6508 L95.9751,130.8918 L96.3599,131.1085 L96.7578,131.3001 L97.1672,131.4659 L97.5864,131.6051 L98.0136,131.7171 L98.4471,131.8015 L98.8851,131.8580 L99.3259,131.8863 L99.7675,131.8863 L100.2083,131.8580 L100.6463,131.8015 L101.0798,131.7171 L101.5071,131.6051 L101.9262,131.4659 L102.3356,131.3001 L102.7335,131.1085 L103.1183,130.8918 L103.4885,130.6508 L103.8424,130.3867 L104.1787,130.1004 L104.4960,129.7931 L104.7929,129.4662 L105.0683,129.1209 L105.3210,128.7586 L105.5499,128.3810 L105.7542,127.9894 L105.9330,127.5855 L106.0855,127.1710 L106.2112,126.7476 L106.3095,126.3171 L106.3800,125.8811 L106.4224,125.4414 L106.4365,125.0000 L106.4224,124.5586 L106.3800,124.1189 L106.3095,123.6829 L106.2112,123.2524 L106.0855,122.8290 L105.9330,122.4145 L105.7542,122.0106 L105.5499,121.6190 L105.3210,121.2414 L105.0683,120.8791 L104.7929,120.5338 L104.4960,120.2069 L104.1787,119.8996 L103.8424,119.6133 L103.4885,119.3492 L103.1183,119.1082 L102.7335,118.8915 L102.3356,118.6999 L101.9262,118.5341 L101.5071,118.3949 L101.0798,118.2829 L100.6463,118.1985 L100.2083,118.1420 L99.7675,118.1137 L99.3259,118.1137 L98.8851,118.1420 L98.4471,118.1985 L98.0136,118.2829 L97.5864,118.3949 L97.1672,118.5341 L96.7578,118.6999 L96.3599,118.8915 L95.9751,119.1082 L95.6049,119.3492 L95.2510,119.6133 L94.9147,119.8996 L94.5974,120.2069 L94.3005,120.5338 L94.0251,120.8791 L93.7724,121.2414 L93.5435,121.6190 L93.3392,122.0106 L93.1604,122.4145 L93.0079,122.8290 L92.8822,123.2524 L92.7839,123.6829 L92.7134,124.1189 Z M111.3456,116.0615 L116.7981,116.0615 L117.1655,116.0752 L117.5308,116.1164 L117.8921,116.1847 L118.2472,116.2799 L118.5942,116.4013 L118.9312,116.5483 L119.2562,116.7201 L119.5675,116.9157 L119.8633,117.1340 L120.1420,117.3738 L120.4019,117.6338 L120.6417,117.9125 L120.8601,118.2083 L121.0557,118.5196 L121.2274,118.8446 L121.3745,119.1816 L121.4959,119.5286 L121.5910,119.8837 L121.6594,120.2449 L121.7006,120.6103 L121.7143,120.9777 L121.7006,121.3450 L121.6594,121.7104 L121.5910,122.0716 L121.4959,122.4267 L121.3745,122.7737 L121.2274,123.1107 L121.0557,123.4358 L120.8601,123.7470 L120.6417,124.0429 L120.4019,124.3215 L120.1420,124.5815 L119.8633,124.8213 L119.5675,125.0396 L119.2562,125.2352 L118.9312,125.4070 L118.5942,125.5540 L118.2472,125.6754 L117.8921,125.7706 L117.5308,125.8389 L117.1655,125.8801 L117.0882,125.8830 L122.4294,133.9385 L119.6406,133.9385 L114.3066,125.8939 L113.4908,125.8939 L113.4908,133.9385 L111.3456,133.9385 Z M113.4908,118.3140 L113.4908,123.6413 L116.7981,123.6413 L117.0592,123.6285 L117.3178,123.5902 L117.5713,123.5266 L117.8174,123.4386 L118.0538,123.3268 L118.2780,123.1924 L118.4879,123.0367 L118.6816,122.8612 L118.8572,122.6675 L119.0129,122.4575 L119.1473,122.2333 L119.2590,121.9970 L119.3471,121.7509 L119.4106,121.4973 L119.4490,121.2387 L119.4618,120.9777 L119.4490,120.7166 L119.4106,120.4580 L119.3471,120.2044 L119.2590,119.9583 L119.1473,119.7220 L119.0129,119.4978 L118.8572,119.2878 L118.6816,119.0941 L118.4879,118.9186 L118.2780,118.7629 L118.0538,118.6285 L117.8174,118.5167 L117.5713,118.4287 L117.3178,118.3651 L117.0592,118.3268 L116.7981,118.3140 Z M124.9322,116.0615 L129.9378,116.0615 L130.2851,116.0744 L130.6305,116.1134 L130.9721,116.1780 L131.3078,116.2680 L131.6359,116.3828 L131.9545,116.5218 L132.2618,116.6842 L132.5561,116.8691 L132.8358,117.0755 L133.0992,117.3022 L133.3450,117.5480 L133.5718,117.8115 L133.7782,118.0912 L133.9631,118.3855 L134.1255,118.6928 L134.2645,119.0114 L134.3793,119.3395 L134.4693,119.6752 L134.5339,120.0167 L134.5728,120.3621 L134.5858,120.7095 L134.5728,121.0568 L134.5339,121.4023 L134.4693,121.7438 L134.3793,122.0795 L134.2645,122.4076 L134.1255,122.7262 L133.9631,123.0335 L133.7782,123.3278 L133.5718,123.6075 L133.3450,123.8710 L133.1682,124.0478 L133.1948,124.0637 L133.5093,124.2820 L133.8074,124.5222 L134.0876,124.7831 L134.3485,125.0633 L134.5887,125.3614 L134.8071,125.6759 L135.0024,126.0051 L135.1738,126.3475 L135.3203,126.7012 L135.4412,127.0645 L135.5359,127.4354 L135.6038,127.8122 L135.6448,128.1928 L135.6584,128.5754 L135.6448,128.9580 L135.6038,129.3387 L135.5359,129.7154 L135.4412,130.0864 L135.3203,130.4496 L135.1738,130.8033 L135.0024,131.1457 L134.8071,131.4749 L134.5887,131.7894 L134.3485,132.0875 L134.0876,132.3677 L133.8074,132.6286 L133.5093,132.8688 L133.1948,133.0872 L132.8656,133.2825 L132.5232,133.4539 L132.1695,133.6004 L131.8063,133.7213 L131.4353,133.8160 L131.0586,133.8840 L130.6779,133.9249 L130.2953,133.9385 L124.9322,133.9385 Z M127.0774,118.3140 L127.0774,123.1050 L129.9378,123.1050 L130.1882,123.0919 L130.4358,123.0527 L130.6780,122.9878 L130.9121,122.8979 L131.1355,122.7841 L131.3458,122.6475 L131.5407,122.4897 L131.7180,122.3124 L131.8758,122.1176 L132.0124,121.9073 L132.1262,121.6838 L132.2161,121.4498 L132.2809,121.2076 L132.3202,120.9599 L132.3333,120.7095 L132.3202,120.4591 L132.2809,120.2114 L132.2161,119.9692 L132.1262,119.7351 L132.0124,119.5117 L131.8758,119.3014 L131.7180,119.1066 L131.5407,118.9293 L131.3458,118.7715 L131.1355,118.6349 L130.9121,118.5211 L130.6780,118.4312 L130.4358,118.3663 L130.1882,118.3271 L129.9378,118.3140 Z M127.0774,125.4648 L127.0774,131.6860 L130.2953,131.6860 L130.5823,131.6728 L130.8669,131.6331 L131.1466,131.5673 L131.4190,131.4760 L131.6818,131.3599 L131.9328,131.2201 L132.1699,131.0577 L132.3909,130.8742 L132.5941,130.6710 L132.7776,130.4500 L132.9400,130.2129 L133.0798,129.9619 L133.1959,129.6991 L133.2872,129.4267 L133.3530,129.1470 L133.3927,128.8624 L133.4059,128.5754 L133.3927,128.2884 L133.3530,128.0038 L133.2872,127.7242 L133.1959,127.4517 L133.0798,127.1889 L132.9400,126.9379 L132.7776,126.7009 L132.5941,126.4798 L132.3909,126.2766 L132.1699,126.0931 L131.9328,125.9307 L131.6818,125.7909 L131.4190,125.6749 L131.1466,125.5836 L130.8669,125.5178 L130.5823,125.4781 L130.2953,125.4648 Z M138.5188,111.4134 L140.6640,111.4134 L140.6640,126.7877 L142.6305,126.7877 L142.6305,128.0391 L140.6640,128.0391 L140.6640,138.5866 L138.5188,138.5866 L138.5188,128.0391 L136.5523,128.0391 L136.5523,126.7877 L138.5188,126.7877 Z M143.5244,116.0615 L154.9657,116.0615 L154.9657,118.2067 L150.3177,118.2067 L150.3177,133.9385 L148.1724,133.9385 L148.1724,118.2067 L143.5244,118.2067 Z M154.9657,133.9385 L161.8430,115.7933 L163.4627,115.7933 L170.3400,133.9385 L167.8086,133.9385 L166.1425,129.5408 L159.1632,129.5408 L157.4971,133.9385 Z M162.6528,120.3359 L159.9355,127.5028 L165.3702,127.5028 Z"/></g><path fill="var(--ac)" d="M136.5523,126.7877 L142.6305,126.7877 L142.6305,128.0391 L136.5523,128.0391 Z"/></svg></div>
+    <div class="tx2 rv"><strong data-edit="orb-t">El centro de cada encuentro.</strong><p data-edit="orb-d">Mesa de pie desmontable que abraza el pilar de una pérgola Saxun sin taladrarlo. Una mordaza impresa en 3D sujeta un tablero de pino mecanizado por CNC, a altura de barra, para comer y brindar alrededor de la columna.</p>
+      <div class="chips"><span><b>Pérgola</b> Saxun 160 × 160 mm</span><span><b>Altura</b> 110 cm</span><span><b>Tablero</b> pino CNC</span><span><b>Mordaza</b> PETG impreso</span></div></div>
+  </div>
+  <div class="g ovid rv"><div class="fr"><video id="olp" src="assets/orbita-corto.mp4" poster="assets/orbita-corto.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Vídeo corto de Órbita"></video><button class="pl2" id="osnd" aria-pressed="false"><i aria-hidden="true"></i><span>Activar sonido</span></button></div></div>
+  <div class="g ogal">
+    <figure class="h1 rv"><img src="img/orb-piscina.jpg" alt="Órbita en el pilar de la pérgola junto a la piscina al atardecer" loading="lazy"></figure>
+    <figure class="h2 rv"><img src="img/orb-pareja.jpg" alt="Una pareja brinda en Órbita" loading="lazy"></figure>
+  </div>
+  <div class="g obk">
+    <p class="ey rv"><b>Brochure</b> · menú degustación de seis pasos · tapas de contrachapado grabadas a láser</p>
+    <div class="bkw rv"><div class="bk" id="bk" tabindex="0" role="group" aria-label="Brochure de Órbita: pulsa en la página o usa las flechas para pasarla"></div></div>
+    <div class="bkc rv"><button id="bkp" aria-label="Página anterior">←</button><span id="bkn" aria-live="polite">Tapa</span><button id="bkx" aria-label="Página siguiente">→</button><a href="#proyectos" class="bks">Siguiente proyecto ↓</a></div>
+  </div>
+</section>
+
+<section class="g ph" id="proyectos">
+  <p class="ey rv"><b>(06)</b> Más proyectos</p>
+  <h2 class="dsp rv">Proyectos</h2>
+  <div class="flt rv" id="flt"></div>
+</section>
+<div id="pjs"></div>
+<div class="g"><p class="note">Los nombres de algunos proyectos son provisionales; revísalos en el modo edición.</p></div>
+
+<style>
+.pr{padding-top:160px;row-gap:24px}
+.pr>.ey,.pr>h2{grid-column:1/-1}
+.pr h2{font-size:calc(clamp(44px,8vw,112px)*var(--sc));margin-bottom:24px}
+.st{grid-column:1/-1;border-top:1px solid var(--ln);padding-top:24px;display:grid;gap:12px}
+.st .k{font-family:var(--fd);font-weight:var(--wd);font-size:calc(clamp(44px,6vw,88px)*var(--sc));color:var(--ac);line-height:1;letter-spacing:var(--tr)}
+.st img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#fff}
+.st h3{font-family:var(--fd);font-weight:var(--wd);font-size:22px;line-height:28px;margin:8px 0 0;letter-spacing:var(--tr)}
+.st p{margin:0;color:var(--mu)}
+@media(min-width:601px){.st{grid-column:span 4}.st:last-child{grid-column:1/-1}}
+@media(min-width:1200px){.st,.st:last-child{grid-column:span 4}}
+</style>
+<section class="g pr" id="proceso">
+  <p class="ey rv"><b>(07)</b> Cómo trabajo</p>
+  <h2 class="dsp rv">Del boceto a la pieza</h2>
+  <div class="st rv"><span class="k">01</span><img src="img/boceto.jpg" alt="Boceto a bolígrafo del dron Polestar"><h3>Diseño</h3><p data-edit="p1">Boceto en papel y modelado en Rhino, SolidWorks y Fusion.</p></div>
+  <div class="st rv"><span class="k">02</span><img src="img/noray-explosion.jpg" alt="Explosionado del triciclo NORAY"><h3>Ingeniería</h3><p data-edit="p2">Explosionados, materiales, herrajes y planos de fabricación pieza a pieza.</p></div>
+  <div class="st rv"><span class="k">03</span><img src="img/cauda-detalle.jpg" alt="Detalle de las láminas cortadas a láser del botellero CAUDA"><h3>Fabricación digital</h3><p data-edit="p3">Láser, CNC, impresión 3D y prototipos reales en el taller.</p></div>
+</section>
+
+<style>
+.yt{padding-top:160px;row-gap:24px}
+.yt>.ey{grid-column:1/-1}
+.ytc{grid-column:1/-1;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.ytc img{width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform 1.2s,opacity .6s}
+.ytc:hover img{transform:scale(1.04);opacity:.7}
+.ytc .in{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:20px;color:#fff;text-align:center;padding:24px}
+.ytc .pl{width:88px;height:88px;border-radius:50%;background:var(--ac);display:grid;place-items:center}
+.ytc .pl::before{content:'';border-left:22px solid var(--on);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.ytc h2{font-size:calc(clamp(30px,5vw,72px)*var(--sc))}
+.ytc .ey{color:rgba(255,255,255,.8)}
+</style>
+<section class="g yt" id="youtube">
+  <p class="ey rv"><b>(08)</b> Contenido</p>
+  <div class="ytc rv"><img src="img/ski-retrato.jpg" alt=""><div class="in"><span class="pl" aria-hidden="true"></span><h2 class="dsp" data-edit="yt">Próximamente en YouTube</h2><p class="ey" data-edit="yt2">Procesos, prototipos y fabricación, de principio a fin</p></div></div>
+</section>
+
+</main>
+<style>
+footer{padding-block:180px 40px;row-gap:32px}
+footer>*{grid-column:1/-1}
+.ct{font-size:calc(clamp(56px,15vw,220px)*var(--sc));text-decoration:none;display:inline-block;transition:color .4s}
+.ct:hover{color:var(--ac)}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--ln);padding-top:24px}
+</style>
+<footer class="g" id="contacto">
+  <p class="ey"><b>(09)</b> Contacto</p>
+  <a class="dsp ct" href="#contacto">Hablemos</a>
+  <p data-edit="ct" style="margin:0;font-size:18px;max-width:40ch">Escríbeme por Instagram <strong>@dre.designstudio</strong> para colaboraciones, prácticas o encargos de prototipado.</p>
+  <div class="fb"><span class="ey">© 2026 Daniel Pareja · DRE. Design Studio</span><span class="ey">Valencia, España</span><a class="ey" href="#top">Volver arriba ↑</a></div>
+</footer>
+
+<style>
+[data-model]{position:relative}
+.v3d{position:absolute;left:20px;bottom:20px;z-index:3;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,14,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.v3d::before{content:'';width:18px;height:18px;border:2px solid currentColor;border-radius:4px;transform:rotate(45deg) skew(-8deg,-8deg)}
+.v3d:hover{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.mv{position:absolute;inset:0;z-index:2;width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#232a2f,#101315 70%);--poster-color:transparent}
+.mvx{position:absolute;right:16px;top:16px;z-index:4;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,14,.6);color:#fff;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.mvh{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);pointer-events:none;white-space:nowrap}
+.mvl{position:absolute;inset:0;z-index:3;display:grid;place-items:center;color:rgba(255,255,255,.7);font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;pointer-events:none}
+</style>
+<style>
+#lb{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.92);display:none;place-items:center;padding:24px;cursor:zoom-out}
+#lb.on{display:grid}
+#lb img{max-height:88vh;border-radius:6px}
+#cur{position:fixed;width:12px;height:12px;border-radius:50%;background:var(--ac);pointer-events:none;z-index:60;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .25s;mix-blend-mode:difference;opacity:0}
+#cur.big{width:56px;height:56px}
+@media(hover:none){#cur{display:none}}
+</style>
+<div id="lb" role="dialog" aria-label="Imagen ampliada"><img alt=""></div>
+<div id="cur" aria-hidden="true"></div>
+
+<style>
+#edb{position:fixed;right:16px;bottom:16px;z-index:30;height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--tx);font:500 12px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#ed{position:fixed;left:12px;right:12px;bottom:76px;z-index:30;max-width:460px;margin-left:auto;background:rgba(18,18,18,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #333;border-radius:16px;padding:16px;display:none;gap:12px;color:#f5f5f0;font-family:'Manrope',sans-serif}
+#ed.on{display:grid}
+#ed .r{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#ed h4{margin:4px 0 0;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#aaa}
+#ed button{height:44px;border-radius:10px;border:1px solid #444;background:#1e1e1e;color:#f5f5f0;font:500 13px 'Manrope',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+#ed button[aria-pressed=true]{border-color:#f5f5f0;background:#2c2c2c}
+#ed button i{width:12px;height:12px;border-radius:50%}
+#ed small{color:#aaa;font-size:13px;line-height:1.4}
+.editing [data-edit]{outline:1px dashed var(--ac);outline-offset:4px;cursor:text}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+</style>
+<button id="edb" aria-expanded="false" aria-controls="ed">✎ Editar</button>
+<script>(()=>{let on=/[?&]editar\b/.test(location.search);try{if(on)localStorage.setItem('dp-editor','1');else on=localStorage.getItem('dp-editor')==='1'}catch(e){}if(!on)document.getElementById('edb').hidden=true})()</script>
+<div id="ed">
+  <h4>Paleta</h4>
+  <div class="r" style="grid-template-columns:repeat(4,1fr)"><button data-p="fiordo"><i style="background:#C8894E"></i>Fiordo</button><button data-p="grafito"><i style="background:#D9A35F"></i>Grafito</button><button data-p="acero"><i style="background:#6FC3D6"></i>Acero</button><button data-p="senal"><i style="background:#D4FF3A"></i>Señal</button></div>
+  <h4>Tipografía</h4>
+  <div class="r"><button data-t="c" style="font-family:Unbounded;font-size:11px">Unbounded</button><button data-t="a" style="font-family:Jost;font-weight:800">Jost</button><button data-t="b" style="font-family:'Big Shoulders Display';font-weight:900;font-size:16px">Shoulders</button></div>
+  <h4>Textos</h4>
+  <div class="r" style="grid-template-columns:1fr 1fr"><button id="tx" aria-pressed="false">Editar textos</button><button id="rs">Restablecer</button></div>
+  <small>Toca cualquier texto con borde punteado para cambiarlo. Se guarda en este navegador.</small>
+</div>
+
+<script>
+{
+const H=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const P=[
+ {id:'wampu',t:"Wamp'u 39",c:'Náutica',d:'Powercat RIB para costa y fiordos. Casco, cubierta, puente de mando e interior modelados en Rhino.',tg:['Rhino','Náutica','Exterior + interior'],m:'wampu-2',s:['wampu-helm','wampu-hero']},
+ {id:'inka',t:'Inka 75',c:'Náutica',d:'Yate a motor de 23 m. Diseño exterior e interior: flybridge, camarote principal y zonas de cubierta.',tg:['Rhino','Yate 23 m','Interiorismo'],m:'inka-cala',s:['inka-fly','inka-cabin']},
+ {id:'ski',t:'Snow Wasp',c:'Producto',d:'Gafas de esquí desarrolladas de principio a fin: 3D completo, espumas, telas, proveedores y prototipo real.',tg:['Producto','Prototipo','Materiales'],m3d:'gafas',m:'ski-nieve',s:['ski-explosion','daniel']},
+ {id:'ocenka',t:'Ocenka',c:'Mobiliario',d:'Sofá modular para superyates en inox y teca: desarrollo técnico, herrajes, costes y planos de fabricación.',tg:['Rhino','SolidWorks','Inox + teca'],m3d:'sofa',m:'ocenka',s:['ocenka-2']},
+ {id:'noray',t:'NORAY',c:'Producto',d:'Triciclo de carga eléctrico para puertos deportivos: equipaje y suministros del pantalán al barco.',tg:['Movilidad','Rhino','Eléctrico'],m:'noray',s:['noray-explosion']},
+ {id:'cauda',t:'CAUDA',c:'Mobiliario',d:'Botellero orgánico en láminas cortadas a láser, generado con Grasshopper.',tg:['Grasshopper','Láser','Paramétrico'],m:'cauda',s:['cauda-detalle','cauda-frontal'],v:1}];
+const C=['Todos','Náutica','Producto','Mobiliario'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#pjs').innerHTML=P.map((p,i)=>`<article class="g pj${i%2?' r':''}" data-c="${esc(p.c)}" id="p-${p.id}">
+<div class="mn rv${p.v?' v':''}"${p.m3d?` data-model="${p.m3d}"`:''}><img src="img/${p.m}.jpg" alt="${esc(p.t)}" loading="lazy" data-px>${p.m3d?'<button class="v3d" type="button">Ver en 3D</button>':''}</div>
+<div class="tx rv"><span class="n">${String(i+1).padStart(2,'0')} · ${esc(p.c)}</span><h3 class="dsp" data-edit="t-${p.id}">${esc(p.t)}</h3><p data-edit="d-${p.id}">${esc(p.d)}</p><div class="tg">${p.tg.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>
+<div class="sm${p.s.length<2?' one':''}">${p.s.map(s=>`<img src="img/${s}.jpg" alt="${esc(p.t)}" loading="lazy">`).join('')}</div></div></article>`).join('');
+$('#flt').innerHTML=C.map((c,i)=>`<button aria-pressed="${i==0}">${c}</button>`).join('');
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ $$('#flt button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+ $$('.pj').forEach(a=>a.hidden=!(b.textContent=='Todos'||a.dataset.c==b.textContent))});
+const W=['Yates','Producto','Mobiliario','Prototipado','Láser','CNC','Impresión 3D','Rhino'];
+$('#tk').innerHTML=W.concat(W).map(w=>'<span>'+w+'</span>').join('');
+const CI=[['inka-fly',1],['ski-retrato',0],['noray',1],['cauda',0],['ocenka',1],['oclock-estudio',0],['wampu-helm',1]];
+const col=$('#col');col.innerHTML=CI.map(c=>`<figure class="${c[1]?'h':''}"><img src="img/${c[0]}.jpg" alt="" loading="lazy"></figure>`).join('');
+const F=$$('#col figure');const POS=[[-120,-40,-14],[-70,30,8],[-10,-55,-5],[55,10,12],[110,-35,-9],[-150,45,6],[140,50,-12]];
+const bw=document.getElementById('big');bw.innerHTML=bw.textContent.split(' ').map(w=>'<span class="w">'+esc(w)+'</span>').join(' ');
+const sls=$$('.hero .sl');let si=0;
+setInterval(()=>{if(document.hidden)return;sls[si].classList.remove('on');si=(si+1)%sls.length;sls[si].classList.add('on');
+ $('#hc').textContent=String(si+1).padStart(2,'0')+' / 0'+sls.length;$('#ht').textContent=sls[si].dataset.t},6000);
+function frame(){const y=scrollY,vh=innerHeight;
+ $('#hd').classList.toggle('s',y>40);
+ const r=$('#colw').getBoundingClientRect();let k=1-Math.min(Math.max((r.top+r.height/2)/vh-.2,0),1);if(RM)k=1;
+ F.forEach((f,i)=>{const[x,yy,rot]=POS[i];f.style.transform=`translate(-50%,-50%) translate(${x*k*(innerWidth<600?.9:2.2)}px,${yy*k*2}px) rotate(${rot*(0.4+k*.6)}deg)`});
+ const ws=$$('#big .w'),br=bw.getBoundingClientRect(),p=Math.min(Math.max((vh*.85-br.top)/(br.height+vh*.35),0),1),n=RM?ws.length:Math.round(p*ws.length);
+ ws.forEach((w,i)=>w.classList.toggle('on',i<n));
+ if(!RM)$$('[data-px]').forEach(im=>{const b=im.parentNode.getBoundingClientRect();if(b.bottom<0||b.top>vh)return;const q=(b.top+b.height/2-vh/2)/vh;im.style.transform=`scale(1.08) translateY(${q*-30}px)`});
+}
+let tick=0;addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{frame();tick=0})}},{passive:true});addEventListener('resize',frame);frame();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+const lb=$('#lb');document.addEventListener('click',e=>{if(e.target.closest('model-viewer,.mvx'))return;const im=e.target.closest('.pj img,.st img,.st2 img,.ocv img,.sc img,.mt img,.ogal img');if(im&&!document.body.classList.contains('editing')){lb.querySelector('img').src=im.src;lb.classList.add('on')}});
+lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key=='Escape')lb.classList.remove('on')});
+const cur=$('#cur');addEventListener('pointermove',e=>{cur.style.opacity=1;cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';cur.classList.toggle('big',!!e.target.closest('a,button,.pj img,.st img'))});
+const S={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function setP(k){H.dataset.pal=k;$$('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==k));S.set('dp3-pal',k)}
+function setT(k){H.dataset.type=k;$$('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==k));S.set('dp2-type',k)}
+$$('[data-p]').forEach(b=>b.onclick=()=>setP(b.dataset.p));$$('[data-t]').forEach(b=>b.onclick=()=>setT(b.dataset.t));
+setP(S.get('dp3-pal')||'fiordo');setT(S.get('dp2-type')||'c');
+let saved={};try{saved=JSON.parse(S.get('dp2-txt')||'{}')}catch(e){}
+$$('[data-edit]').forEach(el=>{if(saved[el.dataset.edit]&&el.id!='big')el.textContent=saved[el.dataset.edit];
+ el.addEventListener('input',()=>{saved[el.dataset.edit]=el.textContent;S.set('dp2-txt',JSON.stringify(saved))})});
+$('#edb').onclick=()=>{const o=$('#ed').classList.toggle('on');$('#edb').setAttribute('aria-expanded',o)};
+$('#tx').onclick=()=>{const on=document.body.classList.toggle('editing');$('#tx').setAttribute('aria-pressed',on);$$('[data-edit]').forEach(el=>el.contentEditable=on)};
+$('#rs').onclick=()=>{S.set('dp2-txt','{}');location.reload()};
+
+// ---- Hero con scroll (estándar web-cinematica) ----
+const sc=$('#scrub'),hv=$('#hv'),po=$('#po'),ring=$('.ring'),cue=$('#cue');
+const BD=$$('.bd').map(el=>({el,a:+el.dataset.a,b:+el.dataset.b,ws:[...el.querySelectorAll('.sp')],op:-1,k:-1}));
+BD.forEach(b=>b.ws.forEach(sp=>{sp.innerHTML=sp.textContent.split(' ').map(w=>'<span class="w">'+esc(w)+'</span>').join(' ')}));
+const GATES=['(max-width: 720px)','(orientation: portrait) and (max-width: 1024px)','(orientation: portrait) and (pointer: coarse)','(orientation: landscape) and (pointer: coarse) and (max-height: 560px)','(prefers-reduced-motion: reduce)'];
+const MQ=GATES.map(q=>matchMedia(q));
+const sst=(p,e0,e1)=>{const t=Math.min(1,Math.max(0,(p-e0)/(e1-e0)));return t*t*(3-2*t)};
+let on=false,inited=false,target=0,shown=0,raf=null,last=0,busy=false,pend=null,heroVis=true,loadK=0;
+function prog(){const r=sc.getBoundingClientRect(),rng=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/rng))}
+function seek(t){if(!hv.duration)return;if(busy){pend=t;return}busy=true;hv.currentTime=t}
+hv.addEventListener('seeked',()=>{busy=false;if(pend!==null){const t=pend;pend=null;seek(t)}});
+hv.addEventListener('error',()=>{busy=false;pend=null;sc.classList.remove('vr')});
+function caps(p){BD.forEach((b,i)=>{const f=Math.min(.02,(b.b-b.a)/3);
+ let o=(i==0?1:sst(p,b.a,b.a+f))*(i==BD.length-1?1:1-sst(p,b.b-f,b.b));
+ let k=Math.min(1,Math.max(0,(p-b.a)/Math.min(.03,(b.b-b.a)*.35)));if(i==0)k=Math.max(k,loadK);
+ o=Math.round(o*100)/100;if(o!==b.op){b.op=o;b.el.style.opacity=o}
+ if(Math.abs(k-b.k)>.008||(k==1&&b.k!=1)){b.k=k;let n=0;b.ws.forEach(sp=>sp.querySelectorAll('.w').forEach(w=>{const th=n++*.07,kc=Math.min(1,Math.max(0,(k-th)*2.4));w.style.setProperty('--o',kc);w.style.setProperty('--y',((1-kc)*36)+'px')}))}});
+ const c=p<.04?1:0;if(cue._o!==c){cue._o=c;cue.style.opacity=c}}
+function htk(now){const dt=Math.min(100,now-(last||now));last=now;
+ shown+=(target-shown)*(1-Math.pow(1-.16,dt/16.667));
+ if(Math.abs(target-shown)<.0005){shown=target;raf=null;last=0}else raf=requestAnimationFrame(htk);
+ if(hv.duration)seek(shown*(hv.duration-.04));caps(shown)}
+function onSc(){target=prog();if(raf===null&&heroVis)raf=requestAnimationFrame(htk)}
+async function loadVid(){const ctrl=new AbortController();let wd=setTimeout(()=>ctrl.abort(),20000);
+ const res=await fetch('assets/hero.mp4',{signal:ctrl.signal});if(!res.ok)throw 0;const total=+res.headers.get('Content-Length')||4898495;
+ const rd=res.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;clearTimeout(wd);wd=setTimeout(()=>ctrl.abort(),20000);ch.push(value);got+=value.length;ring.style.setProperty('--ld',Math.round(126*(1-Math.min(1,got/total))))}
+ clearTimeout(wd);ring.style.setProperty('--ld',0);hv.src=URL.createObjectURL(new Blob(ch,{type:'video/mp4'}));hv.load();
+ hv.addEventListener('canplay',()=>{seek(prog()*(hv.duration-.04));sc.classList.add('vr')},{once:true})}
+function initOnce(){if(inited)return;inited=true;const pi=new Image();let st=0;const go=()=>{if(st)return;st=1;loadVid().catch(()=>{ring.style.display='none'})};
+ pi.onload=pi.onerror=go;pi.src='assets/hero-poster.jpg';po.style.backgroundImage="url('assets/hero-poster.jpg')";setTimeout(go,4000);
+ const t0=performance.now();(function lr(n){loadK=Math.min(1,(n-t0)/1400);loadK=loadK*loadK*(3-2*loadK);caps(shown);if(loadK<1)requestAnimationFrame(lr)})(t0)}
+function enable(){if(on)return;on=true;H.classList.add('scrub');initOnce();addEventListener('scroll',onSc,{passive:true});BD.forEach(b=>{b.op=-1;b.k=-1});target=shown=prog();caps(shown);onSc()}
+function disable(){if(!on)return;on=false;H.classList.remove('scrub');removeEventListener('scroll',onSc);if(raf!==null){cancelAnimationFrame(raf);raf=null}}
+function mode(){MQ.some(m=>m.matches)?disable():enable()}
+MQ.forEach(m=>m.addEventListener('change',mode));
+new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;if(heroVis)onSc()}).observe(sc);
+document.addEventListener('visibilitychange',()=>document.body.classList.toggle('paused',document.hidden));
+mode();
+let mvReady=null;const mvLoad=()=>mvReady||(mvReady=import('https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'));
+document.addEventListener('click',e=>{const b=e.target.closest('.v3d');if(!b)return;e.stopPropagation();e.preventDefault();const f=b.closest('[data-model]');if(f.querySelector('model-viewer'))return;
+ const ld=document.createElement('div');ld.className='mvl';ld.textContent='Cargando modelo 3D…';f.appendChild(ld);b.style.display='none';
+ mvLoad().then(()=>{const mv=document.createElement('model-viewer');mv.className='mv';const M3D={dron:'/_blob/a86ee0a765ae0ff6dba1cfcdeb4b4516',gafas:'/_blob/53dda6cdf28d67e40635763b0ed2ed6a',sofa:'/_blob/04a197473d0df84006000ffec16306ed'};mv.setAttribute('src',/claude/.test(location.hostname)?M3D[f.dataset.model]:'assets/3d/'+f.dataset.model+'.glb');mv.addEventListener('error',()=>{if(!mv.dataset.fb){mv.dataset.fb=1;mv.setAttribute('src','assets/3d/'+f.dataset.model+'.glb')}});mv.setAttribute('alt','Modelo 3D');
+  ['camera-controls','auto-rotate','ar'].forEach(a=>mv.setAttribute(a,''));mv.setAttribute('ar-modes','webxr scene-viewer quick-look');mv.setAttribute('shadow-intensity','1');mv.setAttribute('exposure','1.05');mv.setAttribute('environment-image','neutral');mv.setAttribute('auto-rotate-delay','800');mv.setAttribute('rotation-per-second','18deg');mv.setAttribute('interaction-prompt','none');
+  mv.addEventListener('progress',ev=>{ld.textContent='Cargando modelo 3D… '+Math.round(ev.detail.totalProgress*100)+' %';if(ev.detail.totalProgress>=1)ld.remove()});
+  const x=document.createElement('button');x.className='mvx';x.type='button';x.textContent='Ver foto';const h=document.createElement('span');h.className='mvh';h.textContent='Arrastra para girar · pellizca para acercar';
+  x.onclick=ev=>{ev.stopPropagation();mv.remove();x.remove();h.remove();ld.remove();b.style.display=''};
+  f.append(mv,x,h)}).catch(()=>{ld.textContent='No se pudo cargar el visor 3D';setTimeout(()=>{ld.remove();b.style.display=''},2500)})},true);
+if(RM){olp.removeAttribute('autoplay');olp.pause()}
+const osnd=$('#osnd');osnd.onclick=()=>{olp.muted=!olp.muted;if(!olp.muted){olp.currentTime=0;const p=olp.play();if(p)p.catch(()=>{})}osnd.setAttribute('aria-pressed',!olp.muted);osnd.querySelector('span').textContent=olp.muted?'Activar sonido':'Silenciar'};
+const PG=['tapa-delantera.jpg','tapa-interior.jpg'];for(let i=1;i<=20;i++)PG.push('p'+String(i).padStart(2,'0')+'.webp');PG.push('tapa-interior.jpg','tapa-trasera.jpg');
+const NL=PG.length/2,bk=$('#bk');let bn=0;
+bk.innerHTML=Array.from({length:NL},(_,i)=>{const a=PG[2*i],b=PG[2*i+1],wa=a.startsWith('tapa')?' wd':'',wb=b.startsWith('tapa')?' wd':'';return `<div class="lf" data-i="${i}"><div class="fc${wa}"><img src="img/book/${a}" alt="" loading="lazy"></div><div class="fc b${wb}"><img src="img/book/${b}" alt="" loading="lazy"></div></div>`}).join('');
+const LF=$$('#bk .lf');
+function bset(n,anim){n=Math.max(0,Math.min(NL,n));const old=bn;bn=n;
+ LF.forEach((l,i)=>{l.classList.toggle('f',i<n);l.style.zIndex=i<n?i:NL-i});
+ if(anim){const t=n>old?LF[old]:LF[n];if(t){t.style.zIndex=200;setTimeout(()=>{LF.forEach((l,i)=>l.style.zIndex=i<bn?i:NL-i)},1000)}}
+ bk.style.transform=n==0?'translateX(-25%)':n==NL?'translateX(25%)':'none';
+ $('#bkn').textContent=n==0?'Tapa':n==NL?'Contratapa':n==1?'Portada':'Páginas '+(2*n-3)+'–'+(2*n-2);
+ $('#bkp').disabled=n==0;$('#bkx').disabled=n==NL}
+bk.addEventListener('click',e=>{const l=e.target.closest('.lf');if(!l)return;const i=+l.dataset.i;bset(i<bn?bn-1:bn+1,1)});
+$('#bkp').onclick=()=>bset(bn-1,1);$('#bkx').onclick=()=>bset(bn+1,1);
+bk.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){bset(bn+1,1);e.preventDefault()}if(e.key=='ArrowLeft'){bset(bn-1,1);e.preventDefault()}});
+bset(0,0);
+const mio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-35% 0px -35% 0px'});$$('#mtl li').forEach(li=>mio.observe(li));if(RM)$$('#mtl li').forEach(li=>li.classList.add('on'));
+
+const STEPS=[['dron-boceto','Bocetos','A bolígrafo, buscando las líneas de un coche Polestar en un dron.'],['dron-boceto-2','Perfil','El perfil define la tensión entre cuerpo y brazos.'],['dron-arcilla','Maqueta en arcilla','Volumen a mano antes de tocar el ordenador.'],['dron-lineas','Líneas de carácter','Sobre la maqueta se marcan las aristas que pasarán al CAD.'],['dron-solidworks','CAD en SolidWorks','Carcasa y ensamblajes completos, listos para fabricar.'],['dron-plano','Planos','Planos técnicos con secciones y cotas de cada pieza.'],['dron-electronica','Electrónica','PCB propia para Arduino Nano, cableado y batería integrados.'],['dron-prototipo','Prototipado','Impresión 3D, lijado, montaje y calibración en equipo.'],['dron-real','Prototipo final','El dron terminado, en la mano. Y vuela.']];
+const trk=$('#trk');trk.innerHTML=STEPS.map((s,i)=>`<div class="st2"><img src="img/${s[0]}.jpg" alt="${esc(s[1])}" loading="lazy"><span class="k">${String(i+1).padStart(2,'0')} / ${String(STEPS.length).padStart(2,'0')}</span><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div>`).join('');
+const hs=$('#hs'),hbar=$('#hbar'),csimg=$('#csimg');let hsLast=-1;
+function hsSize(){if(H.classList.contains('scrub')){const d=trk.scrollWidth-innerWidth;hs.style.height=(d+innerHeight)+'px'}else{hs.style.height='';trk.style.transform=''}}
+function hsFrame(){const r=csimg.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight&&!RM){const q=(r.top+r.height/2-innerHeight/2)/innerHeight;csimg.style.transform=`translateY(${-7+q*-10}%)`}
+ if(!H.classList.contains('scrub'))return;const b=hs.getBoundingClientRect(),rng=b.height-innerHeight;const p=Math.min(1,Math.max(0,-b.top/rng));if(Math.abs(p-hsLast)<.0005)return;hsLast=p;
+ trk.style.transform=`translateX(${-p*(trk.scrollWidth-innerWidth)}px)`;hbar.style.transform=`scaleX(${p})`}
+addEventListener('scroll',()=>requestAnimationFrame(hsFrame),{passive:true});addEventListener('resize',()=>{hsSize();hsFrame()});
+MQ.forEach(m=>m.addEventListener('change',()=>{hsSize();hsLast=-1;hsFrame()}));
+addEventListener('load',()=>{hsSize();hsFrame()});setTimeout(()=>{hsSize();hsFrame()},300);
+let pc=0;const pe=$('#pct'),pre=$('#pre');
+function done(){H.classList.add('ready');pre.classList.add('go');setTimeout(()=>pre.remove(),1100)}
+if(RM){pre.remove();H.classList.add('ready')}else{const iv=setInterval(()=>{pc=Math.min(100,pc+Math.ceil(Math.random()*9));pe.textContent=pc;if(pc>=100){clearInterval(iv);setTimeout(done,200)}},45)}
+}
+</script>
+</body>
+</html>
