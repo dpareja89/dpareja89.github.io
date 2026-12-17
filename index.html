@@ -230,6 +230,11 @@ html.scrub #scrub{display:block}html.scrub .hero{display:none}
 .pj .sm img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;cursor:pointer;transition:opacity .3s}
 .pj .sm img:hover{opacity:.8}
 .pj .sm.one{grid-template-columns:1fr}
+.pj.w169 .mn img,.pj.w169 .sm img{height:auto;aspect-ratio:16/9}
+.pj.w169 .sm img:first-child{grid-column:1/-1}
+.pj .nt{font:500 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.04em;opacity:.75}
+.col figure.h img[src*="osenka"]{aspect-ratio:16/9}
+@media(max-width:600px){.pj.w169 .mn img,.pj.w169 .mn:hover img{transform:none}.pj.w169 .v3d{left:12px;top:12px;bottom:auto;height:44px}}
 @media(min-width:601px){.pj .mn{grid-column:1/-1}.pj .tx{grid-column:1/-1}}
 @media(min-width:1200px){.pj{padding-top:160px}.pj .mn{grid-column:1/9}.pj .tx{grid-column:9/13;position:sticky;top:110px}
  .pj.r .mn{grid-column:5/13;grid-row:1}.pj.r .tx{grid-column:1/5;grid-row:1}}
@@ -588,23 +593,29 @@ const P=[
  {id:'wampu',t:"Wamp'u 39",c:'Náutica',d:'Powercat RIB para costa y fiordos. Casco, cubierta, puente de mando e interior modelados en Rhino.',tg:['Rhino','Náutica','Exterior + interior'],m:'wampu-2',s:['wampu-helm','wampu-hero']},
  {id:'inka',t:'Inka 75',c:'Náutica',d:'Yate a motor de 23 m. Diseño exterior e interior: flybridge, camarote principal y zonas de cubierta.',tg:['Rhino','Yate 23 m','Interiorismo'],m:'inka-cala',s:['inka-fly','inka-cabin']},
  {id:'ski',t:'Snow Wasp',c:'Producto',d:'Gafas de esquí desarrolladas de principio a fin: 3D completo, espumas, telas, proveedores y prototipo real.',tg:['Producto','Prototipo','Materiales'],m3d:'gafas',m:'ski-nieve',s:['ski-explosion','daniel']},
- {id:'ocenka',t:'Ocenka',c:'Mobiliario',d:'Sofá modular para superyates en inox y teca: desarrollo técnico, herrajes, costes y planos de fabricación.',tg:['Rhino','SolidWorks','Inox + teca'],m3d:'sofa',m:'ocenka',s:['ocenka-2']},
+ {id:'ocenka',t:'Ocenka',c:'Mobiliario',d:'Sofá modular para superyates en inox y teca: desarrollo técnico, herrajes, costes y planos de fabricación.',tg:['Rhino','SolidWorks','Inox + teca'],m3d:'sofa',nt:'Render en Blender, postproducción con IA',
+  // fotos 16:9 en img/<nombre>-2400.webp y img/<nombre>-1200.webp; la primera es la principal
+  w:[['osenka-01-frontal','Sofá Ocenka de frente en una cubierta de teca, bajo una pérgola de lamas y con el mar al fondo'],
+   ['osenka-02-general','Vista general del sofá Ocenka en L, con cojines teja y mesa baja de madera frente al mar'],
+   ['osenka-03-trasera','Trasera del sofá Ocenka: respaldo de teca con veta continua y estructura de tubo de inox'],
+   ['osenka-04-detalle-brazo','Detalle del brazo del sofá Ocenka: tubo de inox curvado y panel de teca']]},
  {id:'noray',t:'NORAY',c:'Producto',d:'Triciclo de carga eléctrico para puertos deportivos: equipaje y suministros del pantalán al barco.',tg:['Movilidad','Rhino','Eléctrico'],m:'noray',s:['noray-explosion']},
  {id:'cauda',t:'CAUDA',c:'Mobiliario',d:'Botellero orgánico en láminas cortadas a láser, generado con Grasshopper.',tg:['Grasshopper','Láser','Paramétrico'],m:'cauda',s:['cauda-detalle','cauda-frontal'],v:1}];
 const C=['Todos','Náutica','Producto','Mobiliario'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('#pjs').innerHTML=P.map((p,i)=>`<article class="g pj${i%2?' r':''}" data-c="${esc(p.c)}" id="p-${p.id}">
-<div class="mn rv${p.v?' v':''}"${p.m3d?` data-model="${p.m3d}"`:''}><img src="img/${p.m}.jpg" alt="${esc(p.t)}" loading="lazy" data-px>${p.m3d?'<button class="v3d" type="button">Ver en 3D</button>':''}</div>
+const wi=(w,sz,at)=>`<img src="img/${w[0]}-2400.webp" srcset="img/${w[0]}-1200.webp 1200w, img/${w[0]}-2400.webp 2400w" sizes="${sz}" width="2400" height="1350" alt="${esc(w[1])}" ${at}>`;
+$('#pjs').innerHTML=P.map((p,i)=>`<article class="g pj${i%2?' r':''}${p.w?' w169':''}" data-c="${esc(p.c)}" id="p-${p.id}">
+<div class="mn rv${p.v?' v':''}"${p.m3d?` data-model="${p.m3d}"`:''}>${p.w?wi(p.w[0],'(min-width:1440px) 940px, (min-width:1200px) 66vw, 100vw','data-px'):`<img src="img/${p.m}.jpg" alt="${esc(p.t)}" loading="lazy" data-px>`}${p.m3d?'<button class="v3d" type="button">Ver en 3D</button>':''}</div>
 <div class="tx rv"><span class="n">${String(i+1).padStart(2,'0')} · ${esc(p.c)}</span><h3 class="dsp" data-edit="t-${p.id}">${esc(p.t)}</h3><p data-edit="d-${p.id}">${esc(p.d)}</p><div class="tg">${p.tg.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>
-<div class="sm${p.s.length<2?' one':''}">${p.s.map(s=>`<img src="img/${s}.jpg" alt="${esc(p.t)}" loading="lazy">`).join('')}</div></div></article>`).join('');
+<div class="sm${!p.w&&p.s.length<2?' one':''}">${p.w?p.w.slice(1).map(w=>wi(w,'(min-width:1200px) 420px, (min-width:601px) 100vw, 72vw','loading="lazy"')).join(''):p.s.map(s=>`<img src="img/${s}.jpg" alt="${esc(p.t)}" loading="lazy">`).join('')}</div>${p.nt?`<p class="nt">${esc(p.nt)}</p>`:''}</div></article>`).join('');
 $('#flt').innerHTML=C.map((c,i)=>`<button aria-pressed="${i==0}">${c}</button>`).join('');
 $('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  $$('#flt button').forEach(x=>x.setAttribute('aria-pressed',x==b));
  $$('.pj').forEach(a=>a.hidden=!(b.textContent=='Todos'||a.dataset.c==b.textContent))});
 const W=['Yates','Producto','Mobiliario','Prototipado','Láser','CNC','Impresión 3D','Rhino'];
 $('#tk').innerHTML=W.concat(W).map(w=>'<span>'+w+'</span>').join('');
-const CI=[['inka-fly',1],['ski-retrato',0],['noray',1],['cauda',0],['ocenka',1],['oclock-estudio',0],['wampu-helm',1]];
-const col=$('#col');col.innerHTML=CI.map(c=>`<figure class="${c[1]?'h':''}"><img src="img/${c[0]}.jpg" alt="" loading="lazy"></figure>`).join('');
+const CI=[['inka-fly',1],['ski-retrato',0],['noray',1],['cauda',0],['osenka-02-general-1200.webp',1],['oclock-estudio',0],['wampu-helm',1]];
+const col=$('#col');col.innerHTML=CI.map(c=>`<figure class="${c[1]?'h':''}"><img src="img/${c[0].includes('.')?c[0]:c[0]+'.jpg'}" alt="" loading="lazy"></figure>`).join('');
 const F=$$('#col figure');const POS=[[-120,-40,-14],[-70,30,8],[-10,-55,-5],[55,10,12],[110,-35,-9],[-150,45,6],[140,50,-12]];
 const bw=document.getElementById('big');bw.innerHTML=bw.textContent.split(' ').map(w=>'<span class="w">'+esc(w)+'</span>').join(' ');
 const sls=$$('.hero .sl');let si=0;
