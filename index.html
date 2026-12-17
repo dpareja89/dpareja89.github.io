@@ -130,6 +130,12 @@ html.scrub #scrub{display:block}html.scrub .hero{display:none}
 .hero .sl.on{opacity:1}
 .hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 7s linear}
 .hero .sl.on img{transform:scale(1)}
+.hero .sl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.hero .sl.vm video{opacity:1}
+/* vertical: el producto entero arriba, fundido a negro hacia el nombre */
+@media(orientation:portrait){.hero .sl{bottom:auto;height:60%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.hero .sl img{transform:scale(1.05)}.hero .sl:first-child img{transform:none;transition:none}
+.hcount{text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 14px rgba(0,0,0,.8)}.hcount .ey{color:#F5F2EC}}
 .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.85) 100%);pointer-events:none}
 .hero .g{position:relative;z-index:2;height:100%;align-content:end;padding-bottom:40px;row-gap:16px;color:#F5F2EC}
 .hero .ey{grid-column:1/-1;color:rgba(245,242,236,.8)}
@@ -154,9 +160,9 @@ html.scrub #scrub{display:block}html.scrub .hero{display:none}
  .hsub p{max-width:36ch}}
 </style>
 <section class="hero" id="top">
-  <div class="sl on" data-t="Wamp'u 39 · Náutica"><img src="img/wampu-hero.jpg" alt="Powercat Wamp'u 39 navegando en un fiordo"></div>
-  <div class="sl" data-t="Inka 75 · Náutica"><img src="img/inka-cala.jpg" alt="Yate Inka 75 fondeado en una cala"></div>
-  <div class="sl" data-t="Órbita · Mobiliario"><img src="img/orbita.jpg" alt="Mesa Órbita en una terraza junto a la piscina"></div>
+  <div class="sl on" data-t="Wamp'u 39 · Náutica"><picture><source media="(orientation: portrait)" srcset="img/wampu-movil.jpg"><img src="img/wampu-hero.jpg" alt="Powercat Wamp'u 39 en un fiordo"></picture><video id="hm" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="sl" data-t="Ocenka · Mobiliario"><img src="img/osenka-02-general-2400.webp" style="object-position:72% 50%" loading="lazy" alt="Sofá Ocenka en L de inox y teca, frente al mar"></div>
+  <div class="sl" data-t="Snow Wasp · Producto"><img src="img/ski-nieve.jpg" loading="lazy" alt="Gafas de esquí Snow Wasp sobre la nieve"></div>
   <div class="soc"><a href="#youtube">YouTube</a><a href="#contacto">Instagram</a></div>
   <div class="hcount"><p class="ey" id="hc">01 / 03</p><p class="ey" id="ht">Wamp'u 39 · Náutica</p></div>
   <div class="g">
@@ -619,8 +625,15 @@ const col=$('#col');col.innerHTML=CI.map(c=>`<figure class="${c[1]?'h':''}"><img
 const F=$$('#col figure');const POS=[[-120,-40,-14],[-70,30,8],[-10,-55,-5],[55,10,12],[110,-35,-9],[-150,45,6],[140,50,-12]];
 const bw=document.getElementById('big');bw.innerHTML=bw.textContent.split(' ').map(w=>'<span class="w">'+esc(w)+'</span>').join(' ');
 const sls=$$('.hero .sl');let si=0;
-setInterval(()=>{if(document.hidden)return;sls[si].classList.remove('on');si=(si+1)%sls.length;sls[si].classList.add('on');
- $('#hc').textContent=String(si+1).padStart(2,'0')+' / 0'+sls.length;$('#ht').textContent=sls[si].dataset.t},6000);
+// Portada en móvil vertical: clip corto de Wamp'u; si el teléfono lo bloquea o ahorra datos, se queda la foto
+const hm=$('#hm'),hmOk=()=>!RM&&!(navigator.connection&&navigator.connection.saveData)&&matchMedia('(orientation:portrait) and (max-width:1024px)').matches;
+function hmPlay(){if(!hmOk()){sls[0].classList.remove('vm');hm.pause();return}if(!hm.src)hm.src='assets/hero-movil.mp4';hm.currentTime=0;hm.play().catch(()=>{})}
+hm.addEventListener('playing',()=>sls[0].classList.add('vm'));
+matchMedia('(orientation:portrait)').addEventListener('change',()=>{if(si===0)hmPlay()});
+function slNext(){if(!document.hidden){sls[si].classList.remove('on');si=(si+1)%sls.length;sls[si].classList.add('on');if(si===0)hmPlay();
+ $('#hc').textContent=String(si+1).padStart(2,'0')+' / 0'+sls.length;$('#ht').textContent=sls[si].dataset.t}
+ setTimeout(slNext,si===0&&sls[0].classList.contains('vm')?7500:6000)}
+(function hm0(){if(!document.querySelector('.ready'))return setTimeout(hm0,80);hmPlay();setTimeout(slNext,hmOk()?8000:6000)})();
 function frame(){const y=scrollY,vh=innerHeight;
  $('#hd').classList.toggle('s',y>40);
  const r=$('#colw').getBoundingClientRect();let k=1-Math.min(Math.max((r.top+r.height/2)/vh-.2,0),1);if(RM)k=1;
