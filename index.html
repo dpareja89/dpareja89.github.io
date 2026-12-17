@@ -658,6 +658,7 @@ const MQ=GATES.map(q=>matchMedia(q));
 const sst=(p,e0,e1)=>{const t=Math.min(1,Math.max(0,(p-e0)/(e1-e0)));return t*t*(3-2*t)};
 let on=false,inited=false,target=0,shown=0,raf=null,last=0,busy=false,pend=null,heroVis=true,loadK=0;
 function prog(){const r=sc.getBoundingClientRect(),rng=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/rng))}
+const V0=.55,vt=p=>V0+p*(hv.duration-.04-V0); // V0: salta el fundido desde negro del inicio del vídeo
 function seek(t){if(!hv.duration)return;if(busy){pend=t;return}busy=true;hv.currentTime=t}
 hv.addEventListener('seeked',()=>{busy=false;if(pend!==null){const t=pend;pend=null;seek(t)}});
 hv.addEventListener('error',()=>{busy=false;pend=null;sc.classList.remove('vr')});
@@ -670,13 +671,13 @@ function caps(p){BD.forEach((b,i)=>{const f=Math.min(.02,(b.b-b.a)/3);
 function htk(now){const dt=Math.min(100,now-(last||now));last=now;
  shown+=(target-shown)*(1-Math.pow(1-.16,dt/16.667));
  if(Math.abs(target-shown)<.0005){shown=target;raf=null;last=0}else raf=requestAnimationFrame(htk);
- if(hv.duration)seek(shown*(hv.duration-.04));caps(shown)}
+ if(hv.duration)seek(vt(shown));caps(shown)}
 function onSc(){target=prog();if(raf===null&&heroVis)raf=requestAnimationFrame(htk)}
 async function loadVid(){const ctrl=new AbortController();let wd=setTimeout(()=>ctrl.abort(),20000);
- const res=await fetch('assets/hero.mp4',{signal:ctrl.signal});if(!res.ok)throw 0;const total=+res.headers.get('Content-Length')||4898495;
+ const res=await fetch('assets/hero.mp4?v=2',{signal:ctrl.signal});if(!res.ok)throw 0;const total=+res.headers.get('Content-Length')||4898495;
  const rd=res.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;clearTimeout(wd);wd=setTimeout(()=>ctrl.abort(),20000);ch.push(value);got+=value.length;ring.style.setProperty('--ld',Math.round(126*(1-Math.min(1,got/total))))}
  clearTimeout(wd);ring.style.setProperty('--ld',0);hv.src=URL.createObjectURL(new Blob(ch,{type:'video/mp4'}));hv.load();
- hv.addEventListener('canplay',()=>{seek(prog()*(hv.duration-.04));sc.classList.add('vr')},{once:true})}
+ hv.addEventListener('canplay',()=>{hv.addEventListener('seeked',()=>sc.classList.add('vr'),{once:true});seek(vt(prog()))},{once:true})}
 function initOnce(){if(inited)return;inited=true;const pi=new Image();let st=0;const go=()=>{if(st)return;st=1;loadVid().catch(()=>{ring.style.display='none'})};
  pi.onload=pi.onerror=go;pi.src='assets/hero-poster.jpg';po.style.backgroundImage="url('assets/hero-poster.jpg')";setTimeout(go,4000);
  const t0=performance.now();(function lr(n){loadK=Math.min(1,(n-t0)/1400);loadK=loadK*loadK*(3-2*loadK);caps(shown);if(loadK<1)requestAnimationFrame(lr)})(t0)}
