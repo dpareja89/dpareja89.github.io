@@ -239,6 +239,8 @@ html.scrub #scrub{display:block}html.scrub .hero{display:none}
 .pj.w169 .mn img,.pj.w169 .sm img{height:auto;aspect-ratio:16/9}
 .pj.w169 .sm img:first-child{grid-column:1/-1}
 .pj .nt{font:500 11px/16px 'IBM Plex Mono',monospace;letter-spacing:.04em;opacity:.75}
+.pj .vn{grid-column:1/-1;margin-top:-12px}
+@media(min-width:1200px){.pj:has(.vn){grid-template-rows:auto 1fr}.pj .vn{grid-column:1/9;grid-row:2}.pj.r .vn{grid-column:5/13}.pj:has(.vn) .tx{grid-row:1/3}}
 .col figure.h img[src*="osenka"]{aspect-ratio:16/9}
 @media(max-width:600px){.pj.w169 .mn img,.pj.w169 .mn:hover img{transform:none}.pj.w169 .v3d{left:12px;top:12px;bottom:auto;height:44px}}
 @media(min-width:601px){.pj .mn{grid-column:1/-1}.pj .tx{grid-column:1/-1}}
@@ -550,6 +552,7 @@ footer>*{grid-column:1/-1}
 .cfg{text-decoration:none}.v3d,.cfg{position:absolute;left:20px;bottom:20px;z-index:3;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,14,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .v3d::before,.cfg::before{content:'';width:18px;height:18px;border:2px solid currentColor;border-radius:4px;transform:rotate(45deg) skew(-8deg,-8deg)}
 .v3d:hover,.cfg:hover{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.pj .mn.vd img{aspect-ratio:16/9}.lpv{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;pointer-events:none}.lpv.on{opacity:1}@media(max-width:600px){.pj .mn.vd .v3d{left:12px;bottom:12px;height:44px}}
 .mv{position:absolute;inset:0;z-index:2;width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#232a2f,#101315 70%);--poster-color:transparent}
 .mvx{position:absolute;right:16px;top:16px;z-index:4;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,14,.6);color:#fff;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .mvh{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);pointer-events:none;white-space:nowrap}
@@ -598,7 +601,8 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const P=[
  {id:'wampu',t:"Wamp'u 39",c:'Náutica',d:'Powercat RIB para costa y fiordos. Casco, cubierta, puente de mando e interior modelados en Rhino.',tg:['Rhino','Náutica','Exterior + interior'],m:'wampu-2',s:['wampu-helm','wampu-hero'],cfg:'wampu/'},
  {id:'inka',t:'Inka 75',c:'Náutica',d:'Yate a motor de 23 m. Diseño exterior e interior: flybridge, camarote principal y zonas de cubierta.',tg:['Rhino','Yate 23 m','Interiorismo'],m:'inka-cala',s:['inka-fly','inka-cabin']},
- {id:'ski',t:'Snow Wasp',c:'Producto',d:'Gafas de esquí desarrolladas de principio a fin: 3D completo, espumas, telas, proveedores y prototipo real.',tg:['Producto','Prototipo','Materiales'],m3d:'gafas',m:'ski-nieve',s:['ski-explosion','daniel']},
+ {id:'ski',t:'Snow Wasp',c:'Producto',d:'Gafas de esquí desarrolladas de principio a fin: 3D completo, espumas, telas, proveedores y prototipo real.',tg:['Producto','Prototipo','Materiales'],m3d:'gafas',vd:'assets/snow-wasp.mp4',vn:'Animación 100 % hecha en Blender',m:'ski-nieve',nt:'Renders en Blender, postproducción con IA',
+  s:[['ski-nieve','Gafas Snow Wasp apoyadas en la nieve, con el fotógrafo reflejado en la lente'],['daniel','Daniel con las gafas puestas en la estación de esquí'],['ski-prototipos','Cinco prototipos de las Snow Wasp, de la montura impresa a la gafa completa','50% 12%'],['ski-moldes','Moldes del prototipo: chapa curvada sobre MDF y bloque de pino tallado','50% 48%']]},
  {id:'ocenka',t:'Ocenka',c:'Mobiliario',d:'Sofá modular para superyates en inox y teca: desarrollo técnico, herrajes, costes y planos de fabricación.',tg:['Rhino','SolidWorks','Inox + teca'],m3d:'sofa',nt:'Render en Blender, postproducción con IA',
   // fotos 16:9 en img/<nombre>-2400.webp y img/<nombre>-1200.webp; la primera es la principal
   w:[['osenka-01-frontal','Sofá Ocenka de frente en una cubierta de teca, bajo una pérgola de lamas y con el mar al fondo'],
@@ -611,9 +615,9 @@ const C=['Todos','Náutica','Producto','Mobiliario'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wi=(w,sz,at)=>`<img src="img/${w[0]}-2400.webp" srcset="img/${w[0]}-1200.webp 1200w, img/${w[0]}-2400.webp 2400w" sizes="${sz}" width="2400" height="1350" alt="${esc(w[1])}" ${at}>`;
 $('#pjs').innerHTML=P.map((p,i)=>`<article class="g pj${i%2?' r':''}${p.w?' w169':''}" data-c="${esc(p.c)}" id="p-${p.id}">
-<div class="mn rv${p.v?' v':''}"${p.m3d?` data-model="${p.m3d}"`:''}>${p.w?wi(p.w[0],'(min-width:1440px) 940px, (min-width:1200px) 66vw, 100vw','data-px'):`<img src="img/${p.m}.jpg" alt="${esc(p.t)}" loading="lazy" data-px>`}${p.m3d?'<button class="v3d" type="button">Ver en 3D</button>':''}${p.cfg?`<a class="cfg" href="${esc(p.cfg)}">Configurar</a>`:''}</div>
+<div class="mn rv${p.v?' v':''}${p.vd?' vd':''}"${p.m3d?` data-model="${p.m3d}"`:''}>${p.w?wi(p.w[0],'(min-width:1440px) 940px, (min-width:1200px) 66vw, 100vw','data-px'):`<img src="img/${p.m}.jpg" alt="${esc(p.t)}" loading="lazy" data-px>`}${p.vd?`<video class="lpv" data-src="${esc(p.vd)}" muted loop playsinline preload="none" aria-label="Animación de ${esc(p.t)}"></video>`:''}${p.m3d?'<button class="v3d" type="button">Ver en 3D</button>':''}${p.cfg?`<a class="cfg" href="${esc(p.cfg)}">Configurar</a>`:''}</div>${p.vn?`<p class="nt vn rv">${esc(p.vn)}</p>`:''}
 <div class="tx rv"><span class="n">${String(i+1).padStart(2,'0')} · ${esc(p.c)}</span><h3 class="dsp" data-edit="t-${p.id}">${esc(p.t)}</h3><p data-edit="d-${p.id}">${esc(p.d)}</p><div class="tg">${p.tg.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>
-<div class="sm${!p.w&&p.s.length<2?' one':''}">${p.w?p.w.slice(1).map(w=>wi(w,'(min-width:1200px) 420px, (min-width:601px) 100vw, 72vw','loading="lazy"')).join(''):p.s.map(s=>`<img src="img/${s}.jpg" alt="${esc(p.t)}" loading="lazy">`).join('')}</div>${p.nt?`<p class="nt">${esc(p.nt)}</p>`:''}</div></article>`).join('');
+<div class="sm${!p.w&&p.s.length<2?' one':''}">${p.w?p.w.slice(1).map(w=>wi(w,'(min-width:1200px) 420px, (min-width:601px) 100vw, 72vw','loading="lazy"')).join(''):p.s.map(s=>{const [f,a,o]=[].concat(s);return `<img src="img/${f}.jpg" alt="${esc(a||p.t)}"${o?` style="object-position:${o}"`:''} loading="lazy">`}).join('')}</div>${p.nt?`<p class="nt">${esc(p.nt)}</p>`:''}</div></article>`).join('');
 $('#flt').innerHTML=C.map((c,i)=>`<button aria-pressed="${i==0}">${c}</button>`).join('');
 $('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  $$('#flt button').forEach(x=>x.setAttribute('aria-pressed',x==b));
@@ -645,6 +649,8 @@ function frame(){const y=scrollY,vh=innerHeight;
 let tick=0;addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{frame();tick=0})}},{passive:true});addEventListener('resize',frame);frame();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.rv').forEach(el=>io.observe(el));
+// Vídeo en bucle de la tarjeta: se descarga al acercarse, se pausa fuera de pantalla; si no puede, queda la foto
+if(!RM){const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px 0px'});$$('.lpv').forEach(v=>{v.muted=true;v.addEventListener('playing',()=>v.classList.add('on'));v.addEventListener('error',()=>v.classList.remove('on'));vio.observe(v)})}
 const lb=$('#lb');document.addEventListener('click',e=>{if(e.target.closest('model-viewer,.mvx'))return;const im=e.target.closest('.pj img,.st img,.st2 img,.ocv img,.sc img,.mt img,.ogal img');if(im&&!document.body.classList.contains('editing')){lb.querySelector('img').src=im.src;lb.classList.add('on')}});
 lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key=='Escape')lb.classList.remove('on')});
 const cur=$('#cur');addEventListener('pointermove',e=>{cur.style.opacity=1;cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';cur.classList.toggle('big',!!e.target.closest('a,button,.pj img,.st img'))});
