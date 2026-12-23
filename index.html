@@ -411,9 +411,9 @@ html.scrub .hbar{display:block}
 .ovid{margin-top:64px;position:relative}
 .ovid .fr{grid-column:1/-1;position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .ovid video{width:100%;height:100%;object-fit:cover;display:block}
-.ovid .pl2{position:absolute;left:24px;bottom:24px;display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 22px 0 8px;border-radius:999px;background:rgba(10,12,14,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.25);font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.ovid .pl2 i{width:38px;height:38px;border-radius:50%;background:var(--ac);display:grid;place-items:center}
-.ovid .pl2 i::before{content:'';border-left:12px solid var(--on);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.ovid .pl2,.pj .pl2{z-index:2;position:absolute;left:24px;bottom:24px;display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 22px 0 8px;border-radius:999px;background:rgba(10,12,14,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.25);font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.ovid .pl2 i,.pj .pl2 i{width:38px;height:38px;border-radius:50%;background:var(--ac);display:grid;place-items:center}
+.ovid .pl2 i::before,.pj .pl2 i::before{content:'';border-left:12px solid var(--on);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
 .ogal{margin-top:24px;row-gap:24px}
 .ogal figure{margin:0;border-radius:10px;overflow:hidden;background:var(--sf)}
 .ogal img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
@@ -511,7 +511,7 @@ html.scrub .hbar{display:block}
   <p class="ey rv"><b>(07)</b> Cómo trabajo</p>
   <h2 class="dsp rv">Del boceto a la pieza</h2>
   <div class="st rv"><span class="k">01</span><img src="img/boceto.jpg" alt="Boceto a bolígrafo del dron Polestar"><h3>Diseño</h3><p data-edit="p1">Boceto en papel y modelado en Rhino, SolidWorks y Fusion.</p></div>
-  <div class="st rv"><span class="k">02</span><img src="img/noray-explosion.jpg" alt="Explosionado del triciclo NORAY"><h3>Ingeniería</h3><p data-edit="p2">Explosionados, materiales, herrajes y planos de fabricación pieza a pieza.</p></div>
+  <div class="st rv"><span class="k">02</span><img src="img/noray-despiece.jpg" alt="Explosionado del triciclo NORAY"><h3>Ingeniería</h3><p data-edit="p2">Explosionados, materiales, herrajes y planos de fabricación pieza a pieza.</p></div>
   <div class="st rv"><span class="k">03</span><img src="img/cauda-detalle.jpg" alt="Detalle de las láminas cortadas a láser del botellero CAUDA"><h3>Fabricación digital</h3><p data-edit="p3">Láser, CNC, impresión 3D y prototipos reales en el taller.</p></div>
 </section>
 
@@ -553,7 +553,7 @@ footer>*{grid-column:1/-1}
 .cfg{text-decoration:none}.v3d,.cfg{position:absolute;left:20px;bottom:20px;z-index:3;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,14,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .v3d::before,.cfg::before{content:'';width:18px;height:18px;border:2px solid currentColor;border-radius:4px;transform:rotate(45deg) skew(-8deg,-8deg)}
 .v3d:hover,.cfg:hover{background:var(--ac);color:var(--on);border-color:var(--ac)}
-.pj .mn.vd img{aspect-ratio:16/9}.lpv{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;pointer-events:none}.lpv.on{opacity:1}@media(max-width:600px){.pj .mn.vd .v3d{left:12px;bottom:12px;height:44px}}
+.pj .mn.vd img{aspect-ratio:16/9}.lpv{position:absolute;inset:0;z-index:1;width:100%;height:calc(100% + 1px);object-fit:cover;opacity:0;transition:opacity .6s;pointer-events:none}.lpv.on{opacity:1}@media(max-width:600px){.pj .mn.vd .v3d{left:12px;bottom:12px;height:44px}.pj .pl2{left:12px;bottom:12px;height:44px;padding:0 16px 0 5px;gap:9px;font-size:11px}.pj .pl2 i{width:34px;height:34px}}
 .mv{position:absolute;inset:0;z-index:2;width:100%;height:100%;background:radial-gradient(ellipse at 50% 40%,#232a2f,#101315 70%);--poster-color:transparent}
 .mvx{position:absolute;right:16px;top:16px;z-index:4;height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,14,.6);color:#fff;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .mvh{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);pointer-events:none;white-space:nowrap}
@@ -610,13 +610,14 @@ const P=[
    ['osenka-02-general','Vista general del sofá Ocenka en L, con cojines teja y mesa baja de madera frente al mar'],
    ['osenka-03-trasera','Trasera del sofá Ocenka: respaldo de teca con veta continua y estructura de tubo de inox'],
    ['osenka-04-detalle-brazo','Detalle del brazo del sofá Ocenka: tubo de inox curvado y panel de teca']]},
- {id:'noray',t:'NORAY',c:'Producto',d:'Triciclo de carga eléctrico para puertos deportivos: equipaje y suministros del pantalán al barco.',tg:['Movilidad','Rhino','Eléctrico'],m:'noray',s:['noray-explosion']},
+ {id:'noray',t:'NORAY',c:'Producto',d:'Triciclo de carga eléctrico para puertos deportivos: equipaje y suministros del pantalán al barco.',tg:['Movilidad','Rhino','Eléctrico'],vd:'assets/noray.mp4',vdm:'assets/noray-movil.mp4',snd:1,vn:'Animación en Blender con sonido',m:'noray-puerto',
+  s:[['noray-carga','Caja de carga del NORAY con bolsas, maletas, toallas y cabos en el pantalán'],['noray-manillar','Manillar del NORAY: puños de cuero y pantalla con velocidad, batería y autonomía'],['noray-despiece','Explosionado del triciclo NORAY'],['noray','NORAY cargado en el pantalán de un puerto deportivo']]},
  {id:'cauda',t:'CAUDA',c:'Mobiliario',d:'Botellero orgánico en láminas cortadas a láser, generado con Grasshopper.',tg:['Grasshopper','Láser','Paramétrico'],m:'cauda',s:['cauda-detalle','cauda-frontal'],v:1}];
 const C=['Todos','Náutica','Producto','Mobiliario'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wi=(w,sz,at)=>`<img src="img/${w[0]}-2400.webp" srcset="img/${w[0]}-1200.webp 1200w, img/${w[0]}-2400.webp 2400w" sizes="${sz}" width="2400" height="1350" alt="${esc(w[1])}" ${at}>`;
 $('#pjs').innerHTML=P.map((p,i)=>`<article class="g pj${i%2?' r':''}${p.w?' w169':''}" data-c="${esc(p.c)}" id="p-${p.id}">
-<div class="mn rv${p.v?' v':''}${p.vd?' vd':''}"${p.m3d?` data-model="${p.m3d}"`:''}>${p.w?wi(p.w[0],'(min-width:1440px) 940px, (min-width:1200px) 66vw, 100vw','data-px'):`<img src="img/${p.m}.jpg" alt="${esc(p.t)}" loading="lazy" data-px>`}${p.vd?`<video class="lpv" data-src="${esc(p.vd)}" muted loop playsinline preload="none" aria-label="Animación de ${esc(p.t)}"></video>`:''}${p.m3d?'<button class="v3d" type="button">Ver en 3D</button>':''}${p.cfg?`<a class="cfg" href="${esc(p.cfg)}">Configurar</a>`:''}</div>${p.vn?`<p class="nt vn rv">${esc(p.vn)}</p>`:''}
+<div class="mn rv${p.v?' v':''}${p.vd?' vd':''}"${p.m3d?` data-model="${p.m3d}"`:''}>${p.w?wi(p.w[0],'(min-width:1440px) 940px, (min-width:1200px) 66vw, 100vw','data-px'):`<img src="img/${p.m}.jpg" alt="${esc(p.t)}" loading="lazy" data-px>`}${p.vd?`<video class="lpv" data-src="${esc(p.vd)}"${p.vdm?` data-movil="${esc(p.vdm)}"`:''} muted loop playsinline preload="none" aria-label="Animación de ${esc(p.t)}"></video>`:''}${p.snd?'<button class="pl2 lsnd" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Activar sonido</span></button>':''}${p.m3d?'<button class="v3d" type="button">Ver en 3D</button>':''}${p.cfg?`<a class="cfg" href="${esc(p.cfg)}">Configurar</a>`:''}</div>${p.vn?`<p class="nt vn rv">${esc(p.vn)}</p>`:''}
 <div class="tx rv"><span class="n">${String(i+1).padStart(2,'0')} · ${esc(p.c)}</span>${p.lg?'<div class="tlg">':''}<h3 class="dsp" data-edit="t-${p.id}">${esc(p.t)}</h3>${p.lg?`<picture><source media="(prefers-reduced-motion:reduce)" srcset="img/${p.lg}-fijo.webp"><img src="img/${p.lg}.webp" width="360" height="337" alt="Logo de ${esc(p.t)} en 3D, girando" loading="lazy"></picture></div>`:''}<p data-edit="d-${p.id}">${esc(p.d)}</p><div class="tg">${p.tg.map(t=>'<span>'+esc(t)+'</span>').join('')}</div>
 <div class="sm${!p.w&&p.s.length<2?' one':''}">${p.w?p.w.slice(1).map(w=>wi(w,'(min-width:1200px) 420px, (min-width:601px) 100vw, 72vw','loading="lazy"')).join(''):p.s.map(s=>{const [f,a,o]=[].concat(s);return `<img src="img/${f}.jpg" alt="${esc(a||p.t)}"${o?` style="object-position:${o}"`:''} loading="lazy">`}).join('')}</div>${p.nt?`<p class="nt">${esc(p.nt)}</p>`:''}</div></article>`).join('');
 $('#flt').innerHTML=C.map((c,i)=>`<button aria-pressed="${i==0}">${c}</button>`).join('');
@@ -650,8 +651,9 @@ function frame(){const y=scrollY,vh=innerHeight;
 let tick=0;addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{frame();tick=0})}},{passive:true});addEventListener('resize',frame);frame();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.rv').forEach(el=>io.observe(el));
+const lpSrc=v=>{if(!v.src)v.src=v.dataset.movil&&matchMedia('(max-width:600px)').matches?v.dataset.movil:v.dataset.src};
 // Vídeo en bucle de la tarjeta: se descarga al acercarse, se pausa fuera de pantalla; si no puede, queda la foto
-if(!RM){const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px 0px'});$$('.lpv').forEach(v=>{v.muted=true;v.addEventListener('playing',()=>v.classList.add('on'));v.addEventListener('error',()=>v.classList.remove('on'));vio.observe(v)})}
+if(!RM){const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){lpSrc(v);v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px 0px'});$$('.lpv').forEach(v=>{v.muted=true;v.addEventListener('playing',()=>v.classList.add('on'));v.addEventListener('error',()=>v.classList.remove('on'));vio.observe(v)})}
 const lb=$('#lb');document.addEventListener('click',e=>{if(e.target.closest('model-viewer,.mvx'))return;const im=e.target.closest('.pj img,.st img,.st2 img,.ocv img,.sc img,.mt img,.ogal img');if(im&&!document.body.classList.contains('editing')){lb.querySelector('img').src=im.src;lb.classList.add('on')}});
 lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key=='Escape')lb.classList.remove('on')});
 const cur=$('#cur');addEventListener('pointermove',e=>{cur.style.opacity=1;cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';cur.classList.toggle('big',!!e.target.closest('a,button,.pj img,.st img'))});
@@ -720,7 +722,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('.v3d');if(!b)ret
   x.onclick=ev=>{ev.stopPropagation();mv.remove();x.remove();h.remove();ld.remove();b.style.display=''};
   f.append(mv,x,h)}).catch(()=>{ld.textContent='No se pudo cargar el visor 3D';setTimeout(()=>{ld.remove();b.style.display=''},2500)})},true);
 if(RM){olp.removeAttribute('autoplay');olp.pause()}
-const osnd=$('#osnd');osnd.onclick=()=>{olp.muted=!olp.muted;if(!olp.muted){olp.currentTime=0;const p=olp.play();if(p)p.catch(()=>{})}osnd.setAttribute('aria-pressed',!olp.muted);osnd.querySelector('span').textContent=olp.muted?'Activar sonido':'Silenciar'};
+// Botones de sonido (Órbita y tarjetas con snd:1): empiezan desde el principio y solo suena un vídeo a la vez
+const SND=[[$('#osnd'),olp],...$$('.lsnd').map(b=>[b,b.parentNode.querySelector('.lpv')])];
+const sndUI=()=>SND.forEach(([b,v])=>{b.setAttribute('aria-pressed',!v.muted);b.querySelector('span').textContent=v.muted?'Activar sonido':'Silenciar'});
+SND.forEach(([b,v])=>b.onclick=()=>{const on=v.muted;SND.forEach(x=>x[1].muted=true);if(on){if(v.dataset.src)lpSrc(v);v.muted=false;v.currentTime=0;v.classList.add('on');const p=v.play();if(p)p.catch(()=>{})}sndUI()});
 const PG=['tapa-delantera.jpg','tapa-interior.jpg'];for(let i=1;i<=20;i++)PG.push('p'+String(i).padStart(2,'0')+'.webp');PG.push('tapa-interior.jpg','tapa-trasera.jpg');
 const NL=PG.length/2,bk=$('#bk');let bn=0;
 bk.innerHTML=Array.from({length:NL},(_,i)=>{const a=PG[2*i],b=PG[2*i+1],wa=a.startsWith('tapa')?' wd':'',wb=b.startsWith('tapa')?' wd':'';return `<div class="lf" data-i="${i}"><div class="fc${wa}"><img src="img/book/${a}" alt="" loading="lazy"></div><div class="fc b${wb}"><img src="img/book/${b}" alt="" loading="lazy"></div></div>`}).join('');
